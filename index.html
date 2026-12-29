@@ -44,10 +44,12 @@ input:focus{border-color:#123F31}
 .qty button.plus{background:#123F31;color:#fff}
 .qty input{width:64px;text-align:center;padding:8px 4px;font-weight:700}
 .unit{font-size:11px;text-align:center;opacity:.7;margin-top:4px}
-.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
-.field label{margin:0 0 4px;font-size:11px;text-align:center}
-.field input{text-align:center;padding:10px 4px;font-weight:700}
-.total{background:#123F31;color:#fff;border-radius:11px;padding:10px 4px;text-align:center;font-weight:800;font-size:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px;margin-top:10px}
+.field label{margin:0 0 4px;font-size:10.5px;text-align:center;white-space:nowrap}
+.field input{text-align:center;padding:10px 2px;font-weight:700}
+.field.ambil input{border-color:#E5B4B4;background:#FFF7F7}
+.total{background:#123F31;color:#fff;border-radius:11px;padding:10px 2px;text-align:center;font-weight:800;font-size:16px}
+.total.minus{background:#B42318}
 .summary{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
 .sum{border-radius:14px;padding:14px}
 .sum.cis{background:#123F31;color:#fff}.sum.cih{background:#EFE7D3}.sum.ven{background:#FFF3CD}
@@ -56,7 +58,7 @@ input:focus{border-color:#123F31}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
 .btn{padding:14px 8px;border-radius:12px;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer;border:1.5px solid #123F31;background:#fff;color:#123F31}
 .btn-all{background:#123F31;color:#fff;grid-column:span 2;font-size:15px;padding:16px}
-@media(max-width:600px){.summary{grid-template-columns:1fr}}
+@media(max-width:600px){.summary{grid-template-columns:1fr}.field label{font-size:9.5px}}
 </style>
 </head>
 <body>
@@ -69,7 +71,7 @@ input:focus{border-color:#123F31}
 
 <div class="pageNav">
 <button class="pageBtn active" id="navRO" onclick="setPage('RO')">📦 Request Order<small>Order barang ke CISADEA / CIHAPIT / VENDOR</small></button>
-<button class="pageBtn" id="navARR" onclick="setPage('ARR')">✅ Arrived<small>Stok awal + arrived = total stok</small></button>
+<button class="pageBtn" id="navARR" onclick="setPage('ARR')">✅ Arrived<small>Awal + arrived - pengambilan = total</small></button>
 </div>
 
 <section class="page active" id="pageRO">
@@ -96,18 +98,18 @@ input:focus{border-color:#123F31}
 <label>Tanggal Arrived</label><input id="arrTgl" type="date">
 <label>Nama Yang Input</label><input id="arrNama" placeholder="Contoh: Fahmi">
 <label>Nomor WA Tujuan *</label><input id="arrWa" placeholder="62812xxxxxxx" inputmode="tel">
-<div class="hint">Nomor WA ngikutin halaman Request Order, bisa diganti di sini.</div>
+<div class="hint">Total Stok = Stok Awal + Arrived - Pengambilan. Tersimpan otomatis.</div>
 </div>
 <div class="tabs" id="arrTabs"></div>
 <div class="search"><span>🔍</span><input id="arrSearch" placeholder="Cari barang... contoh: cup, stiker, syrup" oninput="renderARR()"></div>
 <div id="arrList"></div>
 <div class="card"><h3 style="font-size:15px">Ringkasan Arrived</h3><div class="summary" id="arrSummary" style="margin-top:12px"></div>
-<div class="hint" style="margin-top:10px">* Yang Arrived-nya kosong / 0 tidak ikut terkirim ke WA.</div></div>
+<div class="hint" style="margin-top:10px">* Yang Arrived dan Pengambilan-nya kosong / 0 tidak ikut terkirim ke WA.</div></div>
 <div class="actions">
 <button class="btn btn-all" onclick="sendWA('ARR')">📲 Kirim Arrived ke WhatsApp</button>
 <button class="btn" onclick="copyMsg('ARR')">Copy Pesan</button>
 <button class="btn" onclick="copyAndOpen('ARR')">Salin & Buka WA Manual</button>
-<button class="btn" onclick="resetArrived()" style="color:#B42318;border-color:#E5B4B4">Reset Arrived Saja</button>
+<button class="btn" onclick="resetArrived()" style="color:#B42318;border-color:#E5B4B4">Reset Arrived & Pengambilan</button>
 <button class="btn" onclick="jadikanStokAwal()">Total Jadi Stok Awal</button>
 </div>
 </section>
@@ -126,14 +128,14 @@ const $=id=>document.getElementById(id), val=id=>$(id).value;
 const num=v=>parseFloat(String(v??'').replace(',','.'))||0;
 const fmt=n=>Number.isInteger(n)?n:parseFloat(n.toFixed(2));
 const cls=g=>g==='CISADEA'?'cis':g==='CIHAPIT'?'cih':'ven';
-let roTab='ALL',arrTab='ALL',qty={},filled={},awal={},arrived={};
-try{qty=JSON.parse(localStorage.getItem('lc_ro3_qty')||'{}');filled=JSON.parse(localStorage.getItem('lc_ro3_filled')||'{}');awal=JSON.parse(localStorage.getItem('lc_arr_awal')||'{}');arrived=JSON.parse(localStorage.getItem('lc_arrived')||'{}')}catch(e){}
-function save(){localStorage.setItem('lc_ro3_qty',JSON.stringify(qty));localStorage.setItem('lc_ro3_filled',JSON.stringify(filled));localStorage.setItem('lc_arr_awal',JSON.stringify(awal));localStorage.setItem('lc_arrived',JSON.stringify(arrived));localStorage.setItem('lc_one_form',JSON.stringify({roTgl:val('roTgl'),roNama:val('roNama'),roWa:val('roWa'),arrTgl:val('arrTgl'),arrNama:val('arrNama'),arrWa:val('arrWa')}))}
+let roTab='ALL',arrTab='ALL',qty={},filled={},awal={},arrived={},ambil={};
+try{qty=JSON.parse(localStorage.getItem('lc_ro3_qty')||'{}');filled=JSON.parse(localStorage.getItem('lc_ro3_filled')||'{}');awal=JSON.parse(localStorage.getItem('lc_arr_awal')||'{}');arrived=JSON.parse(localStorage.getItem('lc_arrived')||'{}');ambil=JSON.parse(localStorage.getItem('lc_ambil')||'{}')}catch(e){}
+function save(){localStorage.setItem('lc_ro3_qty',JSON.stringify(qty));localStorage.setItem('lc_ro3_filled',JSON.stringify(filled));localStorage.setItem('lc_arr_awal',JSON.stringify(awal));localStorage.setItem('lc_arrived',JSON.stringify(arrived));localStorage.setItem('lc_ambil',JSON.stringify(ambil));localStorage.setItem('lc_one_form',JSON.stringify({roTgl:val('roTgl'),roNama:val('roNama'),roWa:val('roWa'),arrTgl:val('arrTgl'),arrNama:val('arrNama'),arrWa:val('arrWa')}))}
 function setPage(p){
 $('pageRO').classList.toggle('active',p==='RO');$('pageARR').classList.toggle('active',p==='ARR');
 $('navRO').classList.toggle('active',p==='RO');$('navARR').classList.toggle('active',p==='ARR');
 $('pageTitle').textContent=p==='RO'?'Request Order.':'Arrived.';
-$('pageSub').textContent=p==='RO'?'Pilih barang, isi jumlahnya, kirim ke WhatsApp.':'Stok awal + barang datang = total stok, kehitung otomatis.';
+$('pageSub').textContent=p==='RO'?'Pilih barang, isi jumlahnya, kirim ke WhatsApp.':'Stok awal + arrived - pengambilan = total stok.';
 window.scrollTo({top:0,behavior:'smooth'});
 }
 function tabsHTML(prefix,active,counts){
@@ -162,35 +164,40 @@ $('roSummary').innerHTML=summaryHTML(items,d=>`<li>• ${d.n} : ${fmt(num(qty[d.
 function resetRO(){if(!confirm('Reset semua order?'))return;qty={};filled={};save();renderRO()}
 function setAwal(c,v){v===''?delete awal[c]:awal[c]=num(v);save();renderARR()}
 function setArrived(c,v){v===''?delete arrived[c]:arrived[c]=num(v);save();renderARR()}
-const total=c=>fmt(num(awal[c])+num(arrived[c]));
+function setAmbil(c,v){v===''?delete ambil[c]:ambil[c]=num(v);save();renderARR()}
+const total=c=>fmt(num(awal[c])+num(arrived[c])-num(ambil[c]));
+const isArrivedItem=d=>num(arrived[d.c])>0||num(ambil[d.c])>0;
 function renderARR(){
 let q=$('arrSearch').value.toLowerCase();
 let f=ARR_DATA.filter(d=>(arrTab==='ALL'||d.g===arrTab)&&(d.n.toLowerCase().includes(q)||d.c.toLowerCase().includes(q)));
 let html='',last='';
 f.forEach(d=>{
 if(d.g!==last){last=d.g;html+=`<div class="groupHead ${cls(d.g)}"><span>${d.g}</span><span>${f.filter(x=>x.g===d.g).length} item</span></div>`}
-html+=`<div class="item ${num(arrived[d.c])>0?'active':''}"><div class="name">${d.n}</div><div class="code">${d.c} • ${d.u}</div><div class="grid">
+let t=total(d.c);
+html+=`<div class="item ${isArrivedItem(d)?'active':''}"><div class="name">${d.n}</div><div class="code">${d.c} • ${d.u}</div><div class="grid">
 <div class="field"><label>Stok Awal</label><input type="number" min="0" step="0.01" placeholder="0" value="${awal[d.c]??''}" onchange="setAwal('${d.c}',this.value)"><div class="unit">${d.u}</div></div>
 <div class="field"><label>+ Arrived</label><input type="number" min="0" step="0.01" placeholder="0" value="${arrived[d.c]??''}" onchange="setArrived('${d.c}',this.value)"><div class="unit">${d.u}</div></div>
-<div class="field"><label>Total Stok</label><div class="total">${total(d.c)}</div><div class="unit">${d.u}</div></div>
+<div class="field ambil"><label>- Pengambilan</label><input type="number" min="0" step="0.01" placeholder="0" value="${ambil[d.c]??''}" onchange="setAmbil('${d.c}',this.value)"><div class="unit">${d.u}</div></div>
+<div class="field"><label>Total Stok</label><div class="total ${t<0?'minus':''}">${t}</div><div class="unit">${d.u}</div></div>
 </div></div>`});
 $('arrList').innerHTML=html||'<div class="empty">Tidak ada barang yang cocok.</div>';
-let items=ARR_DATA.filter(d=>num(arrived[d.c])>0);
+let items=ARR_DATA.filter(isArrivedItem);
 $('arrTabs').innerHTML=tabsHTML('arr',arrTab,{ALL:items.length,CISADEA:items.filter(d=>d.g==='CISADEA').length,CIHAPIT:items.filter(d=>d.g==='CIHAPIT').length,VENDOR:items.filter(d=>d.g==='VENDOR').length});
-$('arrSummary').innerHTML=summaryHTML(items,d=>`<li>• ${d.n}: ${fmt(num(awal[d.c]))} + ${fmt(num(arrived[d.c]))} = <b>${total(d.c)} ${d.u}</b></li>`);
+$('arrSummary').innerHTML=summaryHTML(items,d=>`<li>• ${d.n}: ${fmt(num(awal[d.c]))} + ${fmt(num(arrived[d.c]))} - ${fmt(num(ambil[d.c]))} = <b>${total(d.c)} ${d.u}</b></li>`);
 }
-function resetArrived(){if(!confirm('Reset kolom Arrived saja? Stok Awal tetap.'))return;arrived={};save();renderARR()}
-function jadikanStokAwal(){if(!confirm('Total Stok dijadikan Stok Awal baru? Arrived dikosongkan.'))return;ARR_DATA.forEach(d=>{let t=total(d.c);t>0?awal[d.c]=t:delete awal[d.c]});arrived={};save();renderARR();alert('Berhasil. Total sekarang jadi Stok Awal.')}
+function resetArrived(){if(!confirm('Reset Arrived & Pengambilan? Stok Awal tetap.'))return;arrived={};ambil={};save();renderARR()}
+function jadikanStokAwal(){if(!confirm('Total Stok dijadikan Stok Awal baru? Arrived & Pengambilan dikosongkan.'))return;ARR_DATA.forEach(d=>{let t=total(d.c);t>0?awal[d.c]=t:delete awal[d.c]});arrived={};ambil={};save();renderARR();alert('Berhasil. Total sekarang jadi Stok Awal.')}
 function fmtDate(v){return v?new Date(v+'T00:00:00').toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}):'-'}
 function buildMsg(type){
 let isRO=type==='RO';
-let items=isRO?DATA.filter(d=>filled[d.c]):ARR_DATA.filter(d=>num(arrived[d.c])>0);
+let items=isRO?DATA.filter(d=>filled[d.c]):ARR_DATA.filter(isArrivedItem);
 if(!items.length)return null;
 let lines=[isRO?'*REQUEST ORDER LITTLE CONTRAST KOPO*':'*ARRIVED LITTLE CONTRAST KOPO*',`Tanggal : ${fmtDate(val(isRO?'roTgl':'arrTgl'))}`,`${isRO?'Request oleh':'Input oleh'} : ${val(isRO?'roNama':'arrNama')||'-'}`,``];
+if(!isRO)lines.push(`Format: Stok Awal + Arrived - Pengambilan = Total Stok`,``);
 ['CISADEA','CIHAPIT','VENDOR'].forEach(g=>{
 let gi=items.filter(d=>d.g===g);if(!gi.length)return;
 lines.push(`*${g}*`);
-gi.forEach(d=>lines.push(isRO?`- ${d.n} : ${fmt(num(qty[d.c]))} ${d.u}`:`- ${d.n} : ${fmt(num(awal[d.c]))} + ${fmt(num(arrived[d.c]))} = ${total(d.c)} ${d.u}`));
+gi.forEach(d=>lines.push(isRO?`- ${d.n} : ${fmt(num(qty[d.c]))} ${d.u}`:`- ${d.n} : ${fmt(num(awal[d.c]))} + ${fmt(num(arrived[d.c]))} - ${fmt(num(ambil[d.c]))} = ${total(d.c)} ${d.u}`));
 lines.push('');
 });
 return lines.join('\n').trim();
