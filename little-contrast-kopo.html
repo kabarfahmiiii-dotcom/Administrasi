@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Little Contrast Kopo</title>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#F7F3EC;font-family:'Lexend',sans-serif;color:#123F31;padding-bottom:40px}
+.wrap{max-width:760px;margin:0 auto;padding:16px}
+header{background:#123F31;color:#F7F3EC;border-radius:18px;padding:20px 18px 16px}
+.top{font-size:11px;letter-spacing:.18em;opacity:.8}
+h1{font-family:'Playfair Display',serif;font-size:34px;line-height:1;margin:6px 0 4px}
+.sub{font-size:13px;opacity:.85}
+.pageNav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.pageBtn{padding:16px 8px;border-radius:14px;border:1.5px solid #123F31;background:#fff;font-family:inherit;font-weight:800;font-size:15px;cursor:pointer;color:#123F31}
+.pageBtn small{display:block;font-weight:400;font-size:11px;opacity:.75;margin-top:3px}
+.pageBtn.active{background:#123F31;color:#fff}
+.page{display:none}.page.active{display:block}
+.card{background:#fff;border:1.5px solid #E8DDC9;border-radius:16px;padding:16px;margin-top:14px}
+label{font-size:12px;font-weight:600;display:block;margin:12px 0 6px}
+label:first-child{margin-top:0}
+input{width:100%;padding:12px;border:1.5px solid #E8DDC9;border-radius:11px;font-family:inherit;font-size:14px;background:#FFFEFA;color:#123F31;outline:none}
+input:focus{border-color:#123F31}
+.hint{font-size:11px;opacity:.7;margin-top:6px}
+.tabs{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.tab{flex:1 1 22%;padding:12px;border-radius:12px;border:1.5px solid #123F31;background:#fff;font-weight:700;cursor:pointer;font-family:inherit;font-size:13px;color:#123F31}
+.tab.active{background:#123F31;color:#fff}
+.tab small{display:block;font-weight:400;font-size:11px;opacity:.8}
+.search{margin-top:12px;position:relative}
+.search input{padding-left:38px}.search span{position:absolute;left:12px;top:13px}
+.groupHead{margin:22px 0 10px;padding:12px 14px;border-radius:12px;font-weight:700;font-size:14px;display:flex;justify-content:space-between}
+.groupHead.cis{background:#123F31;color:#fff}
+.groupHead.cih{background:#EFE7D3;border:1.5px solid #E8DDC9}
+.groupHead.ven{background:#FFF3CD;border:1.5px solid #E8DDC9}
+.item{background:#fff;border:1.5px solid #E8DDC9;border-radius:14px;padding:12px;margin-bottom:8px}
+.item.active{background:#D9EAD3;border-color:#123F31}
+.itemRow{display:flex;gap:10px;align-items:center}
+.info{flex:1;min-width:0}.name{font-weight:700;font-size:14px;line-height:1.2}
+.code{font-size:11px;opacity:.6;margin-top:2px}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:36px;height:36px;border-radius:10px;border:1.5px solid #123F31;background:#fff;font-size:20px;cursor:pointer;color:#123F31}
+.qty button.plus{background:#123F31;color:#fff}
+.qty input{width:64px;text-align:center;padding:8px 4px;font-weight:700}
+.unit{font-size:11px;text-align:center;opacity:.7;margin-top:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
+.field label{margin:0 0 4px;font-size:11px;text-align:center}
+.field input{text-align:center;padding:10px 4px;font-weight:700}
+.total{background:#123F31;color:#fff;border-radius:11px;padding:10px 4px;text-align:center;font-weight:800;font-size:16px}
+.summary{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.sum{border-radius:14px;padding:14px}
+.sum.cis{background:#123F31;color:#fff}.sum.cih{background:#EFE7D3}.sum.ven{background:#FFF3CD}
+.sum ul{list-style:none;font-size:12.5px;line-height:1.7;margin-top:8px}
+.empty{font-size:12px;opacity:.7;padding:10px 0;text-align:center}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.btn{padding:14px 8px;border-radius:12px;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer;border:1.5px solid #123F31;background:#fff;color:#123F31}
+.btn-all{background:#123F31;color:#fff;grid-column:span 2;font-size:15px;padding:16px}
+@media(max-width:600px){.summary{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="top">LITTLE CONTRAST KOPO</div>
+<h1 id="pageTitle">Request Order.</h1>
+<div class="sub" id="pageSub">Pilih barang, isi jumlahnya, kirim ke WhatsApp.</div>
+</header>
+
+<div class="pageNav">
+<button class="pageBtn active" id="navRO" onclick="setPage('RO')">📦 Request Order<small>Order barang ke CISADEA / CIHAPIT / VENDOR</small></button>
+<button class="pageBtn" id="navARR" onclick="setPage('ARR')">✅ Arrived<small>Stok awal + arrived = total stok</small></button>
+</div>
+
+<section class="page active" id="pageRO">
+<div class="card">
+<label>Tanggal Request</label><input id="roTgl" type="date">
+<label>Nama Yang Request</label><input id="roNama" placeholder="Contoh: Fahmi">
+<label>Nomor WA Tujuan *</label><input id="roWa" placeholder="62812xxxxxxx" inputmode="tel">
+<div class="hint">Bisa isi 0812xxxx atau 62812xxxx. Tersimpan otomatis.</div>
+</div>
+<div class="tabs" id="roTabs"></div>
+<div class="search"><span>🔍</span><input id="roSearch" placeholder="Cari barang... contoh: cup, stiker, syrup" oninput="renderRO()"></div>
+<div id="roList"></div>
+<div class="card"><h3 style="font-size:15px">Ringkasan Order</h3><div class="summary" id="roSummary" style="margin-top:12px"></div></div>
+<div class="actions">
+<button class="btn btn-all" onclick="sendWA('RO')">📲 Kirim Request Order ke WhatsApp</button>
+<button class="btn" onclick="copyMsg('RO')">Copy Pesan</button>
+<button class="btn" onclick="copyAndOpen('RO')">Salin & Buka WA Manual</button>
+<button class="btn" onclick="resetRO()" style="color:#B42318;border-color:#E5B4B4">Reset Order</button>
+</div>
+</section>
+
+<section class="page" id="pageARR">
+<div class="card">
+<label>Tanggal Arrived</label><input id="arrTgl" type="date">
+<label>Nama Yang Input</label><input id="arrNama" placeholder="Contoh: Fahmi">
+<label>Nomor WA Tujuan *</label><input id="arrWa" placeholder="62812xxxxxxx" inputmode="tel">
+<div class="hint">Nomor WA ngikutin halaman Request Order, bisa diganti di sini.</div>
+</div>
+<div class="tabs" id="arrTabs"></div>
+<div class="search"><span>🔍</span><input id="arrSearch" placeholder="Cari barang... contoh: cup, stiker, syrup" oninput="renderARR()"></div>
+<div id="arrList"></div>
+<div class="card"><h3 style="font-size:15px">Ringkasan Arrived</h3><div class="summary" id="arrSummary" style="margin-top:12px"></div>
+<div class="hint" style="margin-top:10px">* Yang Arrived-nya kosong / 0 tidak ikut terkirim ke WA.</div></div>
+<div class="actions">
+<button class="btn btn-all" onclick="sendWA('ARR')">📲 Kirim Arrived ke WhatsApp</button>
+<button class="btn" onclick="copyMsg('ARR')">Copy Pesan</button>
+<button class="btn" onclick="copyAndOpen('ARR')">Salin & Buka WA Manual</button>
+<button class="btn" onclick="resetArrived()" style="color:#B42318;border-color:#E5B4B4">Reset Arrived Saja</button>
+<button class="btn" onclick="jadikanStokAwal()">Total Jadi Stok Awal</button>
+</div>
+</section>
+</div>
+
+<script>
+const DATA=[
+{g:"CISADEA",c:"BEA-113-KCBR",n:"Beans",u:"kg"},{g:"CISADEA",c:"BRO-117-KCBR",n:"Brownee syrup",u:"liter"},{g:"CISADEA",c:"BTS-114-KCBR",n:"Butterscotch syrup",u:"kg"},{g:"CISADEA",c:"CHO-120-KCBR",n:"Chocolate powder",u:"kg"},{g:"CISADEA",c:"CS-116-KCBR",n:"Cinnamon syrup",u:"liter"},{g:"CISADEA",c:"EGMT-119-KCBR",n:"Earlgrey milk tea syrup",u:"liter"},{g:"CISADEA",c:"EGS-115-KCBR",n:"Earlgrey syrup",u:"liter"},{g:"CISADEA",c:"HS-118-KCBR",n:"Honey syrup",u:"liter"},{g:"CISADEA",c:"MAT-121-KCBR",n:"Matcha powder",u:"kg"},{g:"CISADEA",c:"PBS-131-KCBR",n:"Peanut Butter syrup",u:"kg"},{g:"CISADEA",c:"CTC-132-KCBR",n:"Citrus Cola Syrup",u:"liter"},{g:"CISADEA",c:"CCP-133-KCBR",n:"Cream Cheese Powder",u:"kg"},
+{g:"CIHAPIT",c:"CRE-016",n:"Creamer",u:"bungkus"},{g:"CIHAPIT",c:"LMN-043",n:"Lemon Juice",u:"botol"},{g:"CIHAPIT",c:"HZLS-025",n:"Hazelnut Syrup",u:"botol"},{g:"CIHAPIT",c:"OAT-046",n:"Oatmilk",u:"liter"},{g:"CIHAPIT",c:"DMUHT-020",n:"Diamond UHT milk",u:"liter"},{g:"CIHAPIT",c:"ARUB-002",n:"Arummi Barista",u:"liter"},{g:"CIHAPIT",c:"ARUC-003",n:"Arummi Classic",u:"liter"},{g:"CIHAPIT",c:"PAL-047",n:"Palm Suiker",u:"kg"},{g:"CIHAPIT",c:"CINP-015",n:"Cinnamon powder",u:"botol"},
+{g:"CIHAPIT",c:"CUPREG-018",n:"Cup Regular",u:"pcs"},{g:"CIHAPIT",c:"CUPUPS-019",n:"Cup upsize",u:"pcs"},{g:"CIHAPIT",c:"CUP290",n:"Cup 290",u:"pcs"},{g:"CIHAPIT",c:"TUTUP290",n:"Tutup Cup 290",u:"pcs"},{g:"CIHAPIT",c:"BOTLT-012",n:"Botol liter",u:"pcs"},{g:"CIHAPIT",c:"KAR12-037",n:"Kardus 12",u:"pcs"},{g:"CIHAPIT",c:"PZL-052",n:"Plastik es Large",u:"pak"},{g:"CIHAPIT",c:"PZS-051",n:"Plastik es Small",u:"pak"},{g:"CIHAPIT",c:"PZG-053",n:"Plastik klip gula",u:"pak"},{g:"CIHAPIT",c:"PLL-056",n:"Plastik L",u:"pcs"},{g:"CIHAPIT",c:"PLM-055",n:"Plastik M",u:"pcs"},{g:"CIHAPIT",c:"PLS-054",n:"Plastik S",u:"pcs"},{g:"CIHAPIT",c:"PWR-057",n:"Plastik wrap",u:"roll"},{g:"CIHAPIT",c:"TRAY2",n:"Tray cup 2",u:"pcs"},{g:"CIHAPIT",c:"TRAY4",n:"Tray cup 4",u:"pcs"},{g:"CIHAPIT",c:"BAT-007",n:"Baterai AAA",u:"pak"},{g:"CIHAPIT",c:"CAB-013",n:"Cable ties",u:"pak"},{g:"CIHAPIT",c:"CAF-014",n:"Caffeto",u:"jar"},{g:"CIHAPIT",c:"HANS-023",n:"Hand sanitizer",u:"kompan"},{g:"CIHAPIT",c:"KARNM-038",n:"Kartu nama",u:"pcs"},{g:"CIHAPIT",c:"KYC-126",n:"Keychain candy series",u:"pcs"},{g:"CIHAPIT",c:"LAK1-039",n:"Lakban 1 inch",u:"pak"},{g:"CIHAPIT",c:"LAKH-040",n:"Lakban Hijau",u:"roll"},{g:"CIHAPIT",c:"SABP-062",n:"Sabun cuci piring",u:"kompan"},{g:"CIHAPIT",c:"SABT-063",n:"Sabun cuci tangan",u:"kompan"},{g:"CIHAPIT",c:"THERMAL",n:"Thermal paper",u:"pak"},{g:"CIHAPIT",c:"TISSUE",n:"Tissue",u:"pak"},{g:"CIHAPIT",c:"TRASH",n:"Trash Bag",u:"pak"},{g:"CIHAPIT",c:"GALON19",n:"Galon 19 liter",u:"pcs"},{g:"CIHAPIT",c:"GLICO-ALM",n:"Glico Almond Milk",u:"liter"},
+{g:"CIHAPIT",c:"STREC-073",n:"Stiker barista recommended",u:"lembar"},{g:"CIHAPIT",c:"STBSEL-074",n:"Stiker best seller",u:"lembar"},{g:"CIHAPIT",c:"STCAPL-075",n:"Stiker cup Apple Pie Latte",u:"lembar"},{g:"CIHAPIT",c:"STCBGM-076",n:"Stiker cup Bergamot & Apple",u:"lembar"},{g:"CIHAPIT",c:"STCBL-077",n:"Stiker cup Black",u:"lembar"},{g:"CIHAPIT",c:"STCCAP-078",n:"Stiker cup Cappucino",u:"lembar"},{g:"CIHAPIT",c:"STCLB-122",n:"Stiker cup Cerita Little Butter",u:"lembar"},{g:"CIHAPIT",c:"STCCHO-079",n:"Stiker cup Chocolate",u:"lembar"},{g:"CIHAPIT",c:"STIKER-CITRUS",n:"Stiker cup Citrus Cola",u:"lembar"},{g:"CIHAPIT",c:"STIKER-EGMT",n:"Stiker cup Earlgrey Milk Tea",u:"lembar"},{g:"CIHAPIT",c:"STIKER-HAZEL",n:"Stiker cup Hazel & Lemon",u:"lembar"},{g:"CIHAPIT",c:"STIKER-HONEY",n:"Stiker cup Honey Latte",u:"lembar"},{g:"CIHAPIT",c:"STIKER-KEG",n:"Stiker cup Kopi Earlgrey (KEG)",u:"lembar"},{g:"CIHAPIT",c:"STIKER-BROWNEE",n:"Stiker cup Kopsus Brownee",u:"lembar"},{g:"CIHAPIT",c:"STIKER-CINNAMON",n:"Stiker cup Kopsus Cinnamon",u:"lembar"},{g:"CIHAPIT",c:"STIKER-SEG",n:"Stiker cup Kopsus Earlgrey (SEG)",u:"lembar"},{g:"CIHAPIT",c:"STIKER-LC",n:"Stiker cup Kopsus Little Contrast",u:"lembar"},{g:"CIHAPIT",c:"STIKER-KICK",n:"Stiker cup Kopsus LC Kick",u:"lembar"},{g:"CIHAPIT",c:"STIKER-LATTE",n:"Stiker cup Latte",u:"lembar"},{g:"CIHAPIT",c:"STIKER-MATCHA",n:"Stiker cup Matcha",u:"lembar"},{g:"CIHAPIT",c:"STIKER-MATCHA-CIN",n:"Stiker cup Matcha Cinnamon",u:"lembar"},{g:"CIHAPIT",c:"STIKER-NNUTS",n:"Stiker cup NNUTS",u:"lembar"},{g:"CIHAPIT",c:"STIKER-GLICO",n:"Stiker cup Glico Almond Free",u:"lembar"},{g:"CIHAPIT",c:"STIKER-LITER-BGA",n:"Stiker liter Bergamot & Apple",u:"pcs"},{g:"CIHAPIT",c:"STIKER-LITER-EGMT",n:"Stiker liter Earlgrey Milk Tea",u:"pcs"},{g:"CIHAPIT",c:"STIKER-LITER-HAZEL",n:"Stiker liter Hazel & Lemon",u:"pcs"},{g:"CIHAPIT",c:"STIKER-LITER-KEG",n:"Stiker liter Kopi Earlgrey (KEG)",u:"pcs"},{g:"CIHAPIT",c:"STIKER-LITER-CIN",n:"Stiker liter Kopsus Cinnamon",u:"pcs"},{g:"CIHAPIT",c:"STIKER-LITER-SEG",n:"Stiker liter Kopsus Earlgrey (SEG)",u:"pcs"},{g:"CIHAPIT",c:"STIKER-LITER-LC",n:"Stiker liter Kopsus Little Contrast",u:"pcs"},{g:"CIHAPIT",c:"STIKER-LITER-KICK",n:"Stiker liter LC Kick",u:"pcs"},{g:"CIHAPIT",c:"STIKER-NEW",n:"Stiker New Menu",u:"lembar"},{g:"CIHAPIT",c:"STIKER-SOLDOUT",n:"Stiker Sold Out",u:"lembar"},
+{g:"VENDOR",c:"FRESHMILK",n:"Fresh milk",u:"kotak"},{g:"VENDOR",c:"APL-001",n:"Apple juice",u:"botol"}
+];
+const ARR_DATA=DATA;
+const $=id=>document.getElementById(id), val=id=>$(id).value;
+const num=v=>parseFloat(String(v??'').replace(',','.'))||0;
+const fmt=n=>Number.isInteger(n)?n:parseFloat(n.toFixed(2));
+const cls=g=>g==='CISADEA'?'cis':g==='CIHAPIT'?'cih':'ven';
+let roTab='ALL',arrTab='ALL',qty={},filled={},awal={},arrived={};
+try{qty=JSON.parse(localStorage.getItem('lc_ro3_qty')||'{}');filled=JSON.parse(localStorage.getItem('lc_ro3_filled')||'{}');awal=JSON.parse(localStorage.getItem('lc_arr_awal')||'{}');arrived=JSON.parse(localStorage.getItem('lc_arrived')||'{}')}catch(e){}
+function save(){localStorage.setItem('lc_ro3_qty',JSON.stringify(qty));localStorage.setItem('lc_ro3_filled',JSON.stringify(filled));localStorage.setItem('lc_arr_awal',JSON.stringify(awal));localStorage.setItem('lc_arrived',JSON.stringify(arrived));localStorage.setItem('lc_one_form',JSON.stringify({roTgl:val('roTgl'),roNama:val('roNama'),roWa:val('roWa'),arrTgl:val('arrTgl'),arrNama:val('arrNama'),arrWa:val('arrWa')}))}
+function setPage(p){
+$('pageRO').classList.toggle('active',p==='RO');$('pageARR').classList.toggle('active',p==='ARR');
+$('navRO').classList.toggle('active',p==='RO');$('navARR').classList.toggle('active',p==='ARR');
+$('pageTitle').textContent=p==='RO'?'Request Order.':'Arrived.';
+$('pageSub').textContent=p==='RO'?'Pilih barang, isi jumlahnya, kirim ke WhatsApp.':'Stok awal + barang datang = total stok, kehitung otomatis.';
+window.scrollTo({top:0,behavior:'smooth'});
+}
+function tabsHTML(prefix,active,counts){
+return ['ALL','CISADEA','CIHAPIT','VENDOR'].map(g=>`<button class="tab ${active===g?'active':''}" onclick="${prefix==='ro'?'roTab':'arrTab'}='${g}';${prefix==='ro'?'renderRO':'renderARR'}()">${g==='ALL'?'SEMUA':g}<small>${counts[g]} item</small></button>`).join('');
+}
+function summaryHTML(items,lineFn){
+return ['CISADEA','CIHAPIT','VENDOR'].map(g=>{
+let gi=items.filter(d=>d.g===g);
+return `<div class="sum ${cls(g)}"><h4>${g==='CISADEA'?'🟢':g==='CIHAPIT'?'🟤':'🟡'} ${g}</h4><ul>${gi.length?gi.map(lineFn).join(''):'<li style="opacity:.7">Belum ada</li>'}</ul></div>`;
+}).join('');
+}
+function changeQty(c,d){qty[c]=Math.max(0,num(qty[c])+d);filled[c]=1;save();renderRO()}
+function setQty(c,v){if(v===''){delete qty[c];delete filled[c]}else{qty[c]=Math.max(0,num(v));filled[c]=1}save();renderRO()}
+function renderRO(){
+let q=$('roSearch').value.toLowerCase();
+let f=DATA.filter(d=>(roTab==='ALL'||d.g===roTab)&&(d.n.toLowerCase().includes(q)||d.c.toLowerCase().includes(q)));
+let html='',last='';
+f.forEach(d=>{
+if(d.g!==last){last=d.g;html+=`<div class="groupHead ${cls(d.g)}"><span>${d.g}</span><span>${f.filter(x=>x.g===d.g).length} item</span></div>`}
+html+=`<div class="item ${filled[d.c]?'active':''}"><div class="itemRow"><div class="info"><div class="name">${d.n}</div><div class="code">${d.c} • ${d.u}</div></div><div><div class="qty"><button onclick="changeQty('${d.c}',-1)">−</button><input type="number" min="0" step="0.01" placeholder="0" value="${filled[d.c]?qty[d.c]:''}" onchange="setQty('${d.c}',this.value)"><button class="plus" onclick="changeQty('${d.c}',1)">+</button></div><div class="unit">${d.u} • Order</div></div></div></div>`});
+$('roList').innerHTML=html||'<div class="empty">Tidak ada barang yang cocok.</div>';
+let items=DATA.filter(d=>filled[d.c]);
+$('roTabs').innerHTML=tabsHTML('ro',roTab,{ALL:items.length,CISADEA:items.filter(d=>d.g==='CISADEA').length,CIHAPIT:items.filter(d=>d.g==='CIHAPIT').length,VENDOR:items.filter(d=>d.g==='VENDOR').length});
+$('roSummary').innerHTML=summaryHTML(items,d=>`<li>• ${d.n} : ${fmt(num(qty[d.c]))} ${d.u}</li>`);
+}
+function resetRO(){if(!confirm('Reset semua order?'))return;qty={};filled={};save();renderRO()}
+function setAwal(c,v){v===''?delete awal[c]:awal[c]=num(v);save();renderARR()}
+function setArrived(c,v){v===''?delete arrived[c]:arrived[c]=num(v);save();renderARR()}
+const total=c=>fmt(num(awal[c])+num(arrived[c]));
+function renderARR(){
+let q=$('arrSearch').value.toLowerCase();
+let f=ARR_DATA.filter(d=>(arrTab==='ALL'||d.g===arrTab)&&(d.n.toLowerCase().includes(q)||d.c.toLowerCase().includes(q)));
+let html='',last='';
+f.forEach(d=>{
+if(d.g!==last){last=d.g;html+=`<div class="groupHead ${cls(d.g)}"><span>${d.g}</span><span>${f.filter(x=>x.g===d.g).length} item</span></div>`}
+html+=`<div class="item ${num(arrived[d.c])>0?'active':''}"><div class="name">${d.n}</div><div class="code">${d.c} • ${d.u}</div><div class="grid">
+<div class="field"><label>Stok Awal</label><input type="number" min="0" step="0.01" placeholder="0" value="${awal[d.c]??''}" onchange="setAwal('${d.c}',this.value)"><div class="unit">${d.u}</div></div>
+<div class="field"><label>+ Arrived</label><input type="number" min="0" step="0.01" placeholder="0" value="${arrived[d.c]??''}" onchange="setArrived('${d.c}',this.value)"><div class="unit">${d.u}</div></div>
+<div class="field"><label>Total Stok</label><div class="total">${total(d.c)}</div><div class="unit">${d.u}</div></div>
+</div></div>`});
+$('arrList').innerHTML=html||'<div class="empty">Tidak ada barang yang cocok.</div>';
+let items=ARR_DATA.filter(d=>num(arrived[d.c])>0);
+$('arrTabs').innerHTML=tabsHTML('arr',arrTab,{ALL:items.length,CISADEA:items.filter(d=>d.g==='CISADEA').length,CIHAPIT:items.filter(d=>d.g==='CIHAPIT').length,VENDOR:items.filter(d=>d.g==='VENDOR').length});
+$('arrSummary').innerHTML=summaryHTML(items,d=>`<li>• ${d.n}: ${fmt(num(awal[d.c]))} + ${fmt(num(arrived[d.c]))} = <b>${total(d.c)} ${d.u}</b></li>`);
+}
+function resetArrived(){if(!confirm('Reset kolom Arrived saja? Stok Awal tetap.'))return;arrived={};save();renderARR()}
+function jadikanStokAwal(){if(!confirm('Total Stok dijadikan Stok Awal baru? Arrived dikosongkan.'))return;ARR_DATA.forEach(d=>{let t=total(d.c);t>0?awal[d.c]=t:delete awal[d.c]});arrived={};save();renderARR();alert('Berhasil. Total sekarang jadi Stok Awal.')}
+function fmtDate(v){return v?new Date(v+'T00:00:00').toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}):'-'}
+function buildMsg(type){
+let isRO=type==='RO';
+let items=isRO?DATA.filter(d=>filled[d.c]):ARR_DATA.filter(d=>num(arrived[d.c])>0);
+if(!items.length)return null;
+let lines=[isRO?'*REQUEST ORDER LITTLE CONTRAST KOPO*':'*ARRIVED LITTLE CONTRAST KOPO*',`Tanggal : ${fmtDate(val(isRO?'roTgl':'arrTgl'))}`,`${isRO?'Request oleh':'Input oleh'} : ${val(isRO?'roNama':'arrNama')||'-'}`,``];
+['CISADEA','CIHAPIT','VENDOR'].forEach(g=>{
+let gi=items.filter(d=>d.g===g);if(!gi.length)return;
+lines.push(`*${g}*`);
+gi.forEach(d=>lines.push(isRO?`- ${d.n} : ${fmt(num(qty[d.c]))} ${d.u}`:`- ${d.n} : ${fmt(num(awal[d.c]))} + ${fmt(num(arrived[d.c]))} = ${total(d.c)} ${d.u}`));
+lines.push('');
+});
+return lines.join('\n').trim();
+}
+function cleanWA(r){let n=(r||'').replace(/\D/g,'');if(n.startsWith('0'))n='62'+n.slice(1);return n}
+function waNumber(type){return cleanWA(val(type==='RO'?'roWa':'arrWa'))}
+function waUrl(type){return 'https://api.whatsapp.com/send?phone='+waNumber(type)+'&text='+encodeURIComponent(buildMsg(type))}
+function sendWA(type){save();if(!buildMsg(type))return alert('Belum ada yang diisi!');if(!waNumber(type))return alert('Isi Nomor WA Tujuan dulu!');let a=document.createElement('a');a.href=waUrl(type);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
+function copyMsg(type){let m=buildMsg(type);if(!m)return alert('Belum ada yang diisi!');navigator.clipboard.writeText(m).then(()=>alert('Pesan berhasil di-copy!'))}
+function copyAndOpen(type){let m=buildMsg(type);if(!m)return alert('Belum ada yang diisi!');if(!waNumber(type))return alert('Isi Nomor WA Tujuan dulu!');navigator.clipboard.writeText(m).then(()=>{alert('Pesan sudah di-copy, tinggal Paste di WA.');window.location.href=waUrl(type)})}
+['roTgl','roNama','roWa','arrTgl','arrNama','arrWa'].forEach(id=>$(id).addEventListener('input',()=>{
+if(id==='roWa'&&!val('arrWa'))$('arrWa').value=val('roWa');
+if(id==='roNama'&&!val('arrNama'))$('arrNama').value=val('roNama');
+save();
+}));
+window.onload=()=>{
+let today=new Date().toISOString().slice(0,10);$('roTgl').value=today;$('arrTgl').value=today;
+try{let f=JSON.parse(localStorage.getItem('lc_one_form')||'{}');Object.keys(f).forEach(k=>{if(f[k])$(k).value=f[k]})}catch(e){}
+if(!val('roTgl'))$('roTgl').value=today;if(!val('arrTgl'))$('arrTgl').value=today;
+renderRO();renderARR();
+};
+</script>
+</body>
+</html>
