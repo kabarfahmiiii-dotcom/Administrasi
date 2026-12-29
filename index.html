@@ -3,67 +3,152 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0E3B2C">
 <title>Coffee Shop Sheets</title>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,700;9..144,900&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#F7F3EC;font-family:'Lexend',sans-serif;color:#123F31;padding-bottom:40px}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+--green:#0E3B2C;--green2:#17614A;--cream:#F7F1E5;--paper:#FFFDF8;
+--line:#E9DFC9;--gold:#C89B5A;--red:#B42318;--ink:#123F31;
+--shadow:0 10px 30px rgba(14,59,44,.10),0 2px 8px rgba(14,59,44,.06);
+--shadowSm:0 4px 14px rgba(14,59,44,.08);
+}
+body{
+background:
+radial-gradient(600px 300px at 110% -5%,rgba(200,155,90,.22),transparent 60%),
+radial-gradient(500px 300px at -10% 20%,rgba(23,97,74,.14),transparent 60%),
+var(--cream);
+font-family:'Plus Jakarta Sans',sans-serif;color:var(--ink);
+padding-bottom:48px;min-height:100vh;
+}
 .wrap{max-width:820px;margin:0 auto;padding:16px}
-header{background:#123F31;color:#F7F3EC;border-radius:18px;padding:20px 18px 16px}
-.top{font-size:11px;letter-spacing:.18em;opacity:.8}
-h1{font-family:'Playfair Display',serif;font-size:34px;line-height:1;margin:6px 0 4px}
-.sub{font-size:13px;opacity:.85}
-.nav{display:flex;gap:8px;margin-top:14px;overflow-x:auto;padding-bottom:4px}
-.navBtn{flex:0 0 auto;padding:13px 14px;border-radius:13px;border:1.5px solid #123F31;background:#fff;font-family:inherit;font-weight:800;font-size:13px;cursor:pointer;color:#123F31}
-.navBtn.active{background:#123F31;color:#fff}
-.page{display:none}.page.active{display:block}
-.card{background:#fff;border:1.5px solid #E8DDC9;border-radius:16px;padding:16px;margin-top:14px}
-.card h3{font-size:15px}
-label{font-size:12px;font-weight:600;display:block;margin:12px 0 6px}
-input,select{width:100%;padding:12px;border:1.5px solid #E8DDC9;border-radius:11px;font-family:inherit;font-size:16px;background:#FFFEFA;color:#123F31;outline:none}
-input:focus,select:focus{border-color:#123F31}
+header{
+position:relative;overflow:hidden;border-radius:28px;color:#F7F1E5;
+background:linear-gradient(140deg,#0A2E21 0%,var(--green) 45%,var(--green2) 100%);
+padding:26px 22px 20px;box-shadow:0 18px 40px rgba(10,46,33,.35);
+}
+header::before,header::after{content:"";position:absolute;border-radius:50%;border:1.5px solid rgba(247,241,229,.16);pointer-events:none}
+header::before{width:260px;height:260px;right:-90px;top:-120px}
+header::after{width:170px;height:170px;right:-30px;top:-60px}
+.heroBean{position:absolute;right:18px;top:16px;font-size:44px;opacity:.9;transform:rotate(12deg);pointer-events:none}
+.top{font-size:11px;letter-spacing:.24em;font-weight:700;color:var(--gold)}
+h1{font-family:'Fraunces',serif;font-weight:900;font-size:40px;line-height:1.02;margin:8px 0 6px;letter-spacing:-.01em}
+.sub{font-size:13.5px;opacity:.88;max-width:85%}
+.heroStats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px;position:relative;z-index:1}
+.heroStat{background:rgba(247,241,229,.10);border:1px solid rgba(247,241,229,.18);border-radius:16px;padding:12px 8px;text-align:center}
+.heroStat b{display:block;font-size:21px;line-height:1;overflow-wrap:anywhere}
+.heroStat small{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;opacity:.8;margin-top:5px;font-weight:700}
+.nav{
+display:flex;gap:8px;margin-top:14px;overflow-x:auto;padding:6px;
+position:sticky;top:10px;z-index:50;scrollbar-width:none;
+background:rgba(255,253,248,.88);backdrop-filter:blur(12px);
+border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadowSm);
+}
+.nav::-webkit-scrollbar{display:none}
+.navBtn{
+flex:0 0 auto;padding:12px 16px;border-radius:14px;border:none;background:transparent;
+font-family:inherit;font-weight:800;font-size:13px;cursor:pointer;color:var(--ink);
+transition:all .22s ease;white-space:nowrap;
+}
+.navBtn:active{transform:scale(.96)}
+.navBtn.active{background:linear-gradient(140deg,var(--green),var(--green2));color:#fff;box-shadow:0 8px 18px rgba(14,59,44,.30)}
+.page{display:none}
+.page.active{display:block;animation:fadeUp .35s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:20px;margin-top:16px;box-shadow:var(--shadow)}
+.card h3{font-size:16px;font-weight:800}
+label{font-size:12px;font-weight:700;display:block;margin:14px 0 6px;color:#3E5C4F}
+input,select{
+width:100%;min-width:0;padding:13px 14px;border:1.5px solid var(--line);border-radius:14px;
+font-family:inherit;font-size:16px;background:#fff;color:var(--ink);outline:none;
+transition:border-color .18s,box-shadow .18s;
+}
+input:focus,select:focus{border-color:var(--green2);box-shadow:0 0 0 4px rgba(23,97,74,.14)}
 input:disabled{opacity:.45}
-.hint{font-size:11px;opacity:.7;margin-top:6px;line-height:1.5}
-.warn{background:#FFF3CD;border:1.5px solid #E8DDC9;color:#7A4A00;border-radius:11px;padding:10px 12px;font-size:12px;font-weight:700;margin-top:10px;line-height:1.5}
-.formGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.search{margin-top:14px;position:relative}
-.search input{padding-left:38px}.search span{position:absolute;left:12px;top:15px}
-.groupHead{margin:22px 0 10px;padding:12px 14px;border-radius:12px;font-weight:700;font-size:14px;display:flex;justify-content:space-between;background:#123F31;color:#fff}
-.item{background:#fff;border:1.5px solid #E8DDC9;border-radius:14px;padding:12px;margin-bottom:8px}
-.item.active{background:#D9EAD3;border-color:#123F31}
+.hint{font-size:11.5px;opacity:.68;margin-top:8px;line-height:1.6}
+.warn{background:#FFF3CD;border:1.5px solid #F0D48A;color:#7A4A00;border-radius:14px;padding:11px 13px;font-size:12px;font-weight:700;margin-top:10px;line-height:1.5}
+.formGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 10px}
+.search{margin-top:16px;position:relative}
+.search input{padding-left:42px;border-radius:999px;box-shadow:var(--shadowSm)}
+.search span{position:absolute;left:15px;top:15px;font-size:15px;pointer-events:none}
+.groupHead{
+margin:24px 0 10px;padding:12px 16px;border-radius:16px;font-weight:800;font-size:13px;
+letter-spacing:.06em;display:flex;justify-content:space-between;align-items:center;gap:10px;
+background:linear-gradient(140deg,var(--green),var(--green2));color:#fff;
+box-shadow:0 8px 20px rgba(14,59,44,.25);
+}
+.groupHead span:first-child{overflow-wrap:anywhere}
+.groupHead span:last-child{background:rgba(255,255,255,.18);padding:3px 10px;border-radius:999px;font-size:11px;flex:0 0 auto}
+.item{
+background:var(--paper);border:1px solid var(--line);border-radius:20px;
+padding:16px;margin-bottom:10px;box-shadow:var(--shadowSm);
+transition:border-color .2s,background .2s;
+}
+.item.active{background:linear-gradient(160deg,#EAF5EC,#DCEFE3);border-color:#9CC7AC}
 .itemTop{display:flex;gap:10px;align-items:flex-start}
-.info{flex:1;min-width:0}.name{font-weight:700;font-size:15px;line-height:1.25}
-.meta{font-size:11px;opacity:.68;margin-top:3px;line-height:1.6}
-.iconBtn{width:36px;height:36px;flex:0 0 36px;border-radius:10px;border:1.5px solid #123F31;background:#fff;cursor:pointer;font-size:15px}
-.iconBtn.del{border-color:#E5B4B4;color:#B42318}
-.rows{margin-top:10px;border-top:1px solid #EFE7D3}
-.row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #F3EDE0;font-size:13px}
-.row small{opacity:.65}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
-.box{border-radius:11px;padding:10px 6px;text-align:center;background:#EFE7D3}
-.box.dark{background:#123F31;color:#fff}.box.minus{background:#B42318;color:#fff}
-.box small{display:block;font-size:10.5px;font-weight:600;opacity:.85;margin-bottom:3px}
-.box b{font-size:16px}
-.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:10px}
-.field label{margin:0 0 4px;font-size:10.5px;text-align:center;white-space:nowrap}
-.field input{text-align:center;padding:10px 2px;font-weight:700}
-.field.spoil input{border-color:#E5B4B4;background:#FFF7F7}
-.unit{font-size:11px;text-align:center;opacity:.7;margin-top:4px}
-.ingRow{display:grid;grid-template-columns:1fr 92px 36px;gap:6px;margin-top:8px;align-items:start}
-.empty{background:#fff;border:1.5px dashed #CBBFA3;border-radius:14px;padding:24px 16px;text-align:center;margin-top:14px;font-size:13px;line-height:1.6}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
-.btn{padding:14px 8px;border-radius:12px;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer;border:1.5px solid #123F31;background:#fff;color:#123F31}
-.btn-all{background:#123F31;color:#fff;grid-column:span 2;font-size:15px;padding:16px}
-.btn-danger{color:#fff;background:#B42318;border-color:#B42318;grid-column:span 2}
-@media(max-width:600px){.field label{font-size:9.5px}}
+.info{flex:1;min-width:0}
+.name{font-weight:800;font-size:16px;line-height:1.25;overflow-wrap:anywhere}
+.meta{font-size:11.5px;opacity:.68;margin-top:4px;line-height:1.65;overflow-wrap:anywhere}
+.iconBtn{
+width:38px;height:38px;flex:0 0 38px;border-radius:12px;border:1.5px solid var(--line);
+background:#fff;cursor:pointer;font-size:15px;transition:transform .15s;
+}
+.iconBtn:active{transform:scale(.92)}
+.iconBtn.del{border-color:#F0C4C0;color:var(--red);background:#FFF7F6}
+.rows{margin-top:12px;border-top:1px dashed var(--line)}
+.row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #F3EDE0;font-size:13.5px}
+.row>span:first-child{min-width:0;overflow-wrap:anywhere}
+.row>span:last-child{flex:0 0 auto}
+.row small{opacity:.62}
+.stats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:12px}
+.box{border-radius:16px;padding:12px 6px;text-align:center;background:#F1E8D2;min-width:0}
+.box.dark{background:linear-gradient(140deg,var(--green),var(--green2));color:#fff;box-shadow:0 8px 18px rgba(14,59,44,.25)}
+.box.minus{background:linear-gradient(140deg,#8F1D14,var(--red));color:#fff}
+.box small{display:block;font-size:10px;font-weight:800;letter-spacing:.07em;opacity:.85;margin-bottom:4px}
+.box b{font-size:17px;overflow-wrap:anywhere}
+.grid3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:12px}
+.field label{margin:0 0 5px;font-size:10.5px;text-align:center;white-space:nowrap;letter-spacing:.04em;overflow:hidden;text-overflow:ellipsis}
+.field input{text-align:center;padding:12px 2px;font-weight:800;border-radius:14px}
+.field.spoil input{border-color:#F0C4C0;background:#FFF7F6}
+.unit{font-size:11px;text-align:center;opacity:.65;margin-top:5px;font-weight:600}
+.ingRow{display:grid;grid-template-columns:minmax(0,1fr) 96px 38px;gap:8px;margin-top:10px;align-items:start}
+.empty{
+background:rgba(255,253,248,.7);border:1.5px dashed #CBBFA3;border-radius:20px;
+padding:30px 18px;text-align:center;margin-top:16px;font-size:13.5px;line-height:1.7;color:#5B7267;
+}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.btn{
+padding:15px 8px;border-radius:16px;font-family:inherit;font-weight:800;font-size:13.5px;
+cursor:pointer;border:1.5px solid var(--green);background:#fff;color:var(--green);
+transition:transform .15s;
+}
+.btn:active{transform:scale(.97)}
+.btn-all{
+background:linear-gradient(140deg,var(--green),var(--green2));color:#fff;border:none;
+grid-column:span 2;font-size:15px;padding:17px;box-shadow:0 12px 24px rgba(14,59,44,.30);
+}
+.btn-danger{color:#fff;background:linear-gradient(140deg,#8F1D14,var(--red));border:none;grid-column:span 2}
+@media(max-width:600px){
+h1{font-size:34px}.sub{max-width:100%}
+.heroStats{grid-template-columns:repeat(2,1fr)}
+.field label{font-size:9.5px}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
+<div class="heroBean">☕</div>
 <div class="top">COFFEE SHOP SHEETS</div>
 <h1 id="pageTitle">Master Bahan.</h1>
 <div class="sub" id="pageSub">Cost per unit = harga beli / isi kemasan.</div>
+<div class="heroStats">
+<div class="heroStat"><b id="statBahan">0</b><small>Bahan</small></div>
+<div class="heroStat"><b id="statMenu">0</b><small>Menu</small></div>
+<div class="heroStat"><b id="statWip">0</b><small>WIP</small></div>
+<div class="heroStat"><b id="statCup">0</b><small>Cup Terjual</small></div>
+</div>
 </header>
 
 <div class="nav">
@@ -75,7 +160,7 @@ input:disabled{opacity:.45}
 </div>
 
 <section class="page active" id="pageMASTER">
-<div class="card"><h3 id="masterFormTitle">Tambah Bahan</h3>
+<div class="card"><h3 id="masterFormTitle">➕ Tambah Bahan</h3>
 <div class="formGrid">
 <div><label>Kategori</label><input id="mKategori" placeholder="BEANS / MILK / SYRUP"></div>
 <div><label>Nama Bahan *</label><input id="mNama" placeholder="Nama bahan"></div>
@@ -98,7 +183,7 @@ input:disabled{opacity:.45}
 </section>
 
 <section class="page" id="pageRECIPE">
-<div class="card"><h3 id="recipeFormTitle">Tambah Recipe / Menu</h3>
+<div class="card"><h3 id="recipeFormTitle">➕ Tambah Recipe / Menu</h3>
 <div class="formGrid">
 <div><label>Kategori</label><input id="rKategori" placeholder="WIP / COFFEE / NON COFFEE"></div>
 <div><label>Nama Menu *</label><input id="rNama" placeholder="Nama menu / WIP"></div>
@@ -109,7 +194,7 @@ input:disabled{opacity:.45}
 </div>
 <label>Bahan Baku</label>
 <div id="ingRows"></div>
-<button type="button" class="btn" onclick="tambahBarisBahan()" style="width:100%;margin-top:8px">+ Tambah Baris Bahan</button>
+<button type="button" class="btn" onclick="tambahBarisBahan()" style="width:100%;margin-top:10px">+ Tambah Baris Bahan</button>
 <div class="actions">
 <button type="button" class="btn btn-all" id="btnRecipe" onclick="simpanRecipe()">+ Tambah Recipe</button>
 <button type="button" class="btn" id="btnBatalRecipe" onclick="batalRecipe()" style="display:none;grid-column:span 2">Batal Edit</button>
@@ -128,29 +213,29 @@ input:disabled{opacity:.45}
 
 <section class="page" id="pageSO">
 <div class="card">
-<label for="soTgl">Tanggal</label><input id="soTgl" type="date">
+<label for="soTgl" style="margin-top:0">📅 Tanggal</label><input id="soTgl" type="date">
 <div class="hint">Barang SO diambil dari Master Bahan. Closing Terpakai ditimbang sekalian wadah. GR tetap satuan gr/ml/pcs.</div>
 </div>
 <div class="search"><span>🔍</span><input id="soSearch" type="search" placeholder="Cari barang..." oninput="renderSO()"></div>
 <div id="soList"></div>
-<div class="card"><h3>Ringkasan SO Daily</h3><div id="soSummary" style="font-size:12.5px;line-height:1.8;margin-top:8px"></div></div>
+<div class="card"><h3>🧾 Ringkasan SO Daily</h3><div id="soSummary" style="font-size:13px;line-height:1.9;margin-top:10px"></div></div>
 <div class="actions">
 <button type="button" class="btn btn-all" onclick="copySO()">📋 Salin Pesan SO Daily</button>
 <button type="button" class="btn" onclick="closingJadiOpening()">Closing Jadi Opening Besok</button>
-<button type="button" class="btn" onclick="resetSOHariIni()" style="color:#B42318;border-color:#E5B4B4">Reset Hari Ini</button>
+<button type="button" class="btn" onclick="resetSOHariIni()" style="color:#B42318;border-color:#F0C4C0">Reset Hari Ini</button>
 <button type="button" class="btn btn-danger" onclick="resetSemuaSO()">Reset Semua SO</button>
 </div>
 </section>
 
 <section class="page" id="pageSALES">
 <div class="card">
-<label for="salesTgl">Tanggal Penjualan</label><input id="salesTgl" type="date">
+<label for="salesTgl" style="margin-top:0">📅 Tanggal Penjualan</label><input id="salesTgl" type="date">
 <div class="hint">Isi jumlah menu terjual. Omzet, HPP, margin, dan usage teoritis bahan dihitung otomatis dari recipe.</div>
 </div>
 <div class="search"><span>🔍</span><input id="salesSearch" type="search" placeholder="Cari menu..." oninput="renderSales()"></div>
 <div id="salesList"></div>
-<div class="card"><h3>Ringkasan Penjualan</h3><div id="salesSummary"></div></div>
-<div class="card"><h3>Usage Teoritis Bahan</h3><div id="theoreticalUsage" style="font-size:12.5px;line-height:1.8;margin-top:8px"></div>
+<div class="card"><h3>💰 Ringkasan Penjualan</h3><div id="salesSummary"></div></div>
+<div class="card"><h3>⚖️ Usage Teoritis Bahan</h3><div id="theoreticalUsage" style="font-size:13px;line-height:1.9;margin-top:10px"></div>
 <div class="hint">WIP dipecah lagi ke bahan mentahnya. Bandingkan dengan Usage aktual di SO Daily buat lihat selisih.</div></div>
 <div class="actions">
 <button type="button" class="btn btn-all" onclick="copySales()">📋 Salin Penjualan Menu</button>
@@ -159,7 +244,7 @@ input:disabled{opacity:.45}
 </section>
 
 <div class="card">
-<h3>Backup Data</h3>
+<h3>💾 Backup Data</h3>
 <div class="hint">Data tersimpan di browser HP ini. Export berkala biar nggak hilang kalau cache dibersihkan atau ganti HP.</div>
 <div class="actions">
 <button type="button" class="btn" onclick="exportBackup()">⬇️ Export Backup</button>
@@ -174,10 +259,17 @@ const $=id=>document.getElementById(id);
 const val=id=>$(id).value;
 function num(v){
 if(typeof v==='number')return Number.isFinite(v)?v:0;
-let s=String(v??'').trim().replace(/\s/g,'').replace(/^Rp/i,'');
+let s=String(v??'').trim().replace(/\s/g,'').replace(/^Rp/i,'').replace(/,-$/,'');
 if(!s)return 0;
-if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');
-else if(/^-?[1-9]\d{0,2}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');
+const hasComma=s.includes(','),hasDot=s.includes('.');
+if(hasComma&&hasDot){
+if(s.lastIndexOf(',')>s.lastIndexOf('.'))s=s.replace(/\./g,'').replace(',','.');
+else s=s.replace(/,/g,'');
+}else if(hasComma){
+s=s.replace(',','.');
+}else if(/^-?[1-9]\d{0,2}(\.\d{3})+$/.test(s)){
+s=s.replace(/\./g,'');
+}
 const n=parseFloat(s);
 return Number.isFinite(n)?n:0;
 }
@@ -190,16 +282,44 @@ const pct=n=>Number.isFinite(n)?fmt(n).toLocaleString('id-ID')+'%':'-';
 const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const validId=id=>/^[A-Za-z0-9_-]+$/.test(String(id||''));
+const validDate=v=>/^\d{4}-\d{2}-\d{2}$/.test(String(v||''))&&!isNaN(new Date(v+'T00:00:00'));
+const UNITS=['GR','ML','PCS'];
 function load(key,fallback){try{const v=JSON.parse(localStorage.getItem(key)||'null');return v??fallback}catch(e){return fallback}}
 function cleanData(){
-master=Array.isArray(master)?master.filter(x=>x&&validId(x.id)&&x.nama):[];
-recipes=Array.isArray(recipes)?recipes.filter(x=>x&&validId(x.id)&&x.nama).map(x=>({...x,bahan:Array.isArray(x.bahan)?x.bahan.filter(b=>b&&/^[MW]:[A-Za-z0-9_-]+$/.test(b.ref)):[]})):[];
+const seenMasterId=new Set(),seenMasterName=new Set();
+master=(Array.isArray(master)?master:[]).filter(x=>{
+if(!x||!validId(x.id)||!String(x.nama||'').trim())return false;
+const nameKey=String(x.nama).trim().toLowerCase();
+if(seenMasterId.has(x.id)||seenMasterName.has(nameKey))return false;
+if(!UNITS.includes(x.unit)||num(x.isi)<=0||num(x.cost)<=0)return false;
+seenMasterId.add(x.id);seenMasterName.add(nameKey);return true;
+}).map(x=>({...x,nama:String(x.nama).trim(),kategori:String(x.kategori||'LAINNYA').toUpperCase(),isi:num(x.isi),cost:num(x.cost),wadah:Math.max(0,num(x.wadah))}));
+const seenRecipeId=new Set(),seenRecipeName=new Set();
+recipes=(Array.isArray(recipes)?recipes:[]).filter(x=>{
+if(!x||!validId(x.id)||!String(x.nama||'').trim())return false;
+const nameKey=String(x.nama).trim().toLowerCase();
+if(seenRecipeId.has(x.id)||seenRecipeName.has(nameKey))return false;
+seenRecipeId.add(x.id);seenRecipeName.add(nameKey);return true;
+}).map(x=>{
+const jenis=x.jenis==='WIP'?'WIP':'MENU';
+const bahanMap={};
+(Array.isArray(x.bahan)?x.bahan:[]).forEach(b=>{
+if(b&&/^[MW]:[A-Za-z0-9_-]+$/.test(b.ref)&&pos(b.qty)>0)bahanMap[b.ref]=(bahanMap[b.ref]||0)+pos(b.qty);
+});
+return {...x,nama:String(x.nama).trim(),kategori:String(x.kategori||(jenis==='WIP'?'WIP':'MENU')).toUpperCase(),jenis,
+harga:jenis==='WIP'?0:pos(x.harga),
+yieldQty:jenis==='WIP'?(num(x.yieldQty)>0?num(x.yieldQty):1):1,
+yieldUnit:jenis==='WIP'&&UNITS.includes(x.yieldUnit)?x.yieldUnit:'PCS',
+bahan:Object.entries(bahanMap).map(([ref,qty])=>({ref,qty:fmt(qty)}))};
+});
 if(!so||typeof so!=='object'||Array.isArray(so))so={};
 if(!sales||typeof sales!=='object'||Array.isArray(sales))sales={};
+Object.keys(so).forEach(id=>{if(!master.some(m=>m.id===id))delete so[id]});
+Object.keys(sales).forEach(id=>{if(!recipes.some(r=>r.id===id&&r.jenis!=='WIP'))delete sales[id]});
 }
 let master=load('cs_master',[]),recipes=load('cs_recipes',[]),so=load('cs_so',{}),sales=load('cs_sales',{});
 cleanData();
-let editMasterId=null,editRecipeId=null;
+let editMasterId=null,editRecipeId=null,saveWarned=false;
 function save(){
 try{
 localStorage.setItem('cs_master',JSON.stringify(master));
@@ -207,7 +327,10 @@ localStorage.setItem('cs_recipes',JSON.stringify(recipes));
 localStorage.setItem('cs_so',JSON.stringify(so));
 localStorage.setItem('cs_sales',JSON.stringify(sales));
 localStorage.setItem('cs_dates',JSON.stringify({soTgl:val('soTgl'),salesTgl:val('salesTgl'),savedOn:toDateInput(new Date())}));
-}catch(e){}
+saveWarned=false;
+}catch(e){
+if(!saveWarned){saveWarned=true;alert('⚠️ Data gagal disimpan di browser (penyimpanan penuh / mode privat). Segera Export Backup di bagian bawah.')}
+}
 }
 const PAGE_INFO={
 MASTER:['Master Bahan.','Cost per unit = harga beli / isi kemasan.'],
@@ -238,6 +361,12 @@ html+=renderItem(it);
 });
 return html;
 }
+function renderHeroStats(){
+$('statBahan').textContent=master.length;
+$('statMenu').textContent=recipes.filter(r=>r.jenis!=='WIP').length;
+$('statWip').textContent=recipes.filter(r=>r.jenis==='WIP').length;
+$('statCup').textContent=fmtID(recipes.filter(r=>r.jenis!=='WIP').reduce((s,r)=>s+pos(sales[r.id]),0));
+}
 /* MASTER */
 const masterById=id=>master.find(x=>x.id===id);
 const costPerUnitMaster=m=>num(m.isi)>0?num(m.cost)/num(m.isi):0;
@@ -265,13 +394,13 @@ const it=masterById(id);if(!it)return;editMasterId=id;
 $('mKategori').value=it.kategori;$('mNama').value=it.nama;$('mBrand').value=it.brand||'';
 $('mSupplier').value=it.supplier||'';$('mContact').value=it.contact||'';$('mUnit').value=it.unit;
 $('mIsi').value=it.isi;$('mCost').value=it.cost;$('mWadah').value=it.wadah||'';
-$('masterFormTitle').textContent='Edit Bahan';$('btnMaster').textContent='Simpan Perubahan';$('btnBatalMaster').style.display='block';
+$('masterFormTitle').textContent='✏️ Edit Bahan';$('btnMaster').textContent='Simpan Perubahan';$('btnBatalMaster').style.display='block';
 window.scrollTo({top:0,behavior:'smooth'});
 }
 function batalMaster(){
 editMasterId=null;
 ['mKategori','mNama','mBrand','mSupplier','mContact','mIsi','mCost','mWadah'].forEach(id=>$(id).value='');
-$('mUnit').value='GR';$('masterFormTitle').textContent='Tambah Bahan';$('btnMaster').textContent='+ Tambah Bahan';$('btnBatalMaster').style.display='none';
+$('mUnit').value='GR';$('masterFormTitle').textContent='➕ Tambah Bahan';$('btnMaster').textContent='+ Tambah Bahan';$('btnBatalMaster').style.display='none';
 }
 function hapusMaster(id){
 const it=masterById(id);if(!it)return;
@@ -295,7 +424,7 @@ Isi: ${fmtID(num(m.isi))} ${esc(m.unit)} • Cost: ${rp(num(m.cost))} • Berat 
 <button type="button" class="iconBtn del" onclick="hapusMaster('${m.id}')">🗑️</button></div>
 <div class="stats"><div class="box dark"><small>COST / UNIT</small><b>${rpUnit(costPerUnitMaster(m))}</b> / ${esc(m.unit)}</div>
 <div class="box"><small>ISI KEMASAN</small><b>${fmtID(num(m.isi))}</b> ${esc(m.unit)}</div></div></div>`,
-'Belum ada bahan.<br>Tambah bahan pertama dari form di atas.');
+'🧺<br>Belum ada bahan.<br>Tambah bahan pertama dari form di atas.');
 }
 /* RECIPE */
 const recipeById=id=>recipes.find(x=>x.id===id);
@@ -359,7 +488,17 @@ return {...b,info,qty,subtotal:info?qty*info.costPerUnit:0};
 }
 function recipeMissing(r,seen){
 const next=new Set(seen||[]);next.add(r.id);
-return (r.bahan||[]).filter(b=>pos(b.qty)>0&&!ingredientInfo(b.ref,next));
+let missing=[];
+(r.bahan||[]).forEach(b=>{
+if(pos(b.qty)<=0)return;
+const info=ingredientInfo(b.ref,next);
+if(!info){missing.push(b);return}
+if(info.wipId){
+const wip=recipeById(info.wipId);
+if(wip)missing=missing.concat(recipeMissing(wip,next));
+}
+});
+return missing;
 }
 function recipeHPP(r,seen){return recipeRows(r,seen).reduce((s,x)=>s+x.subtotal,0)}
 function hasCycle(startId,bahanBaru){
@@ -423,7 +562,7 @@ $('rHarga').value=r.harga||'';$('rYield').value=r.yieldQty||'';$('rYieldUnit').v
 toggleRecipeJenis();$('ingRows').innerHTML='';
 (r.bahan||[]).forEach(b=>tambahBarisBahan(b.ref,b.qty));
 if(!(r.bahan||[]).length)tambahBarisBahan();
-$('recipeFormTitle').textContent='Edit Recipe / Menu';$('btnRecipe').textContent='Simpan Perubahan';$('btnBatalRecipe').style.display='block';
+$('recipeFormTitle').textContent='✏️ Edit Recipe / Menu';$('btnRecipe').textContent='Simpan Perubahan';$('btnBatalRecipe').style.display='block';
 window.scrollTo({top:0,behavior:'smooth'});
 }
 function batalRecipe(){
@@ -431,7 +570,7 @@ editRecipeId=null;
 ['rKategori','rNama','rHarga','rYield'].forEach(id=>$(id).value='');
 $('rJenis').value='MENU';$('rYieldUnit').value='ML';toggleRecipeJenis();
 $('ingRows').innerHTML='';tambahBarisBahan();
-$('recipeFormTitle').textContent='Tambah Recipe / Menu';$('btnRecipe').textContent='+ Tambah Recipe';$('btnBatalRecipe').style.display='none';
+$('recipeFormTitle').textContent='➕ Tambah Recipe / Menu';$('btnRecipe').textContent='+ Tambah Recipe';$('btnBatalRecipe').style.display='none';
 }
 function hapusRecipe(id){
 const r=recipeById(id);if(!r)return;
@@ -451,7 +590,7 @@ return `<div class="item"><div class="itemTop"><div class="info">
 ${showActions?`<button type="button" class="iconBtn" onclick="editRecipe('${r.id}')">✏️</button>
 <button type="button" class="iconBtn del" onclick="hapusRecipe('${r.id}')">🗑️</button>`:''}
 </div>
-${missing.length?`<div class="warn">⚠️ HPP belum lengkap: ada ${missing.length} bahan yang tidak ditemukan / muter. Angka di bawah belum final.</div>`:''}
+${missing.length?`<div class="warn">⚠️ HPP belum lengkap: ada bahan yang tidak ditemukan / muter, termasuk di dalam WIP. Angka di bawah belum final.</div>`:''}
 <div class="rows">${rows.map(x=>`<div class="row"><span>${esc(x.info.nama)}<br><small>${fmtID(x.qty)} ${esc(x.info.unit)} × ${rpUnit(x.info.costPerUnit)}</small></span><span style="text-align:right"><b>${rp(x.subtotal)}</b><br><small>${hpp>0?pct(x.subtotal/hpp*100):'-'}</small></span></div>`).join('')||'<div class="row">Bahan belum lengkap</div>'}</div>
 <div class="stats">
 <div class="box dark"><small>${r.jenis==='WIP'?'HPP / BATCH':'HARGA HPP'}</small><b>${rp(hpp)}</b></div>
@@ -465,12 +604,12 @@ ${r.jenis==='WIP'
 function renderRecipes(){
 const q=$('recipeSearch').value.trim().toLowerCase();
 const f=recipes.filter(r=>!q||[r.nama,r.kategori,r.jenis].join(' ').toLowerCase().includes(q));
-$('recipeList').innerHTML=groupHTML(f,r=>recipeCard(r,true),'Belum ada recipe.<br>Buat WIP dulu kalau ada, baru menu.');
+$('recipeList').innerHTML=groupHTML(f,r=>recipeCard(r,true),'📖<br>Belum ada recipe.<br>Buat WIP dulu kalau ada, baru menu.');
 }
 function renderSummary(){
 const q=$('summarySearch').value.trim().toLowerCase();
 const f=recipes.filter(r=>!q||[r.nama,r.kategori,r.jenis].join(' ').toLowerCase().includes(q));
-$('summaryList').innerHTML=groupHTML(f,r=>recipeCard(r,false),'Belum ada recipe untuk diringkas.');
+$('summaryList').innerHTML=groupHTML(f,r=>recipeCard(r,false),'📊<br>Belum ada recipe untuk diringkas.');
 }
 /* SO DAILY */
 function soData(id){
@@ -496,11 +635,11 @@ return `<div class="item ${soFilled(d)?'active':''}" id="soItem-${m.id}">
 <div class="meta">Isi kemasan: ${fmtID(num(m.isi))} ${esc(m.unit)} • Berat wadah: ${fmtID(num(m.wadah))} ${esc(m.unit)}</div>
 <div class="grid3">${soField(m,d,'opening','OPENING')}${soField(m,d,'gr','+ GR')}${soField(m,d,'spoil','- SPOIL','spoil')}</div>
 <div class="grid3">${soField(m,d,'utuh','CLOSING UTUH')}${soField(m,d,'terpakai','CLOSING TERPAKAI')}
-<div class="field"><label>SISA BERSIH</label><div class="box ${sisa<0?'minus':''}" id="sisa-${m.id}" style="padding:12px 2px"><b>${fmtID(sisa)}</b></div><div class="unit">${esc(m.unit)}</div></div></div>
+<div class="field"><label>SISA BERSIH</label><div class="box ${sisa<0?'minus':''}" id="sisa-${m.id}" style="padding:14px 2px;margin-top:0"><b>${fmtID(sisa)}</b></div><div class="unit">${esc(m.unit)}</div></div></div>
 <div class="stats">
 <div class="box dark ${close<0?'minus':''}" id="closeBox-${m.id}"><small>CLOSING TOTAL</small><b id="close-${m.id}">${fmtID(close)}</b> ${esc(m.unit)}</div>
 <div class="box ${use<0?'minus':''}" id="useBox-${m.id}"><small>USAGE</small><b id="use-${m.id}">${fmtID(use)}</b> ${esc(m.unit)}</div>
-</div></div>`},'Belum ada barang.<br>Tambah dulu di Master Bahan.');
+</div></div>`},'✅<br>Belum ada barang.<br>Tambah dulu di Master Bahan.');
 renderSOSummary();
 }
 function renderSOSummary(){
@@ -529,9 +668,12 @@ master.forEach(m=>{
 const d=soData(m.id),close=closingTotal(m,d);
 d.opening=close===0?'':String(close);d.gr='';d.spoil='';d.utuh='';d.terpakai='';
 });
-const base=$('soTgl').value?new Date($('soTgl').value+'T00:00:00'):new Date();
+const base=validDate($('soTgl').value)?new Date($('soTgl').value+'T00:00:00'):new Date();
 base.setDate(base.getDate()+1);$('soTgl').value=toDateInput(base);
-save();renderSO();alert('Berhasil. Closing sekarang jadi Opening.');
+if(Object.values(sales).some(v=>pos(v)>0)&&confirm('Sekalian reset Penjualan Menu dan majukan tanggal penjualan ke '+fmtDate($('soTgl').value)+'?')){
+sales={};$('salesTgl').value=$('soTgl').value;
+}
+save();renderAll();alert('Berhasil. Closing sekarang jadi Opening.');
 }
 function resetSOHariIni(){
 if(!confirm('Reset GR, Spoil, dan Closing hari ini? Opening tetap.'))return;
@@ -553,18 +695,18 @@ const hpp=recipeHPP(r),qty=soldQty(r),missing=recipeMissing(r);
 return `<div class="item ${qty>0?'active':''}" id="salesItem-${r.id}"><div class="itemTop">
 <div class="info"><div class="name">${esc(r.nama)}</div>
 <div class="meta">Harga jual: ${pos(r.harga)?rp(pos(r.harga)):'-'} • HPP: ${rp(hpp)}${missing.length?' • ⚠️ HPP belum lengkap':''}</div></div>
-<div style="width:92px"><label style="margin-top:0;text-align:center">Terjual</label>
-<input type="text" inputmode="decimal" placeholder="0" value="${esc(sales[r.id]??'')}" oninput="setSales('${r.id}',this.value)" style="text-align:center;font-weight:700">
+<div style="width:96px;flex:0 0 96px"><label style="margin-top:0;text-align:center">Terjual</label>
+<input type="text" inputmode="decimal" placeholder="0" value="${esc(sales[r.id]??'')}" oninput="setSales('${r.id}',this.value)" style="text-align:center;font-weight:800">
 <div class="unit">cup</div></div></div>
 <div class="stats">
 <div class="box dark"><small>OMZET</small><b id="omzet-${r.id}">${rp(qty*pos(r.harga))}</b></div>
 <div class="box"><small>TOTAL HPP</small><b id="salesHpp-${r.id}">${rp(qty*hpp)}</b></div>
-</div></div>`},'Belum ada menu.<br>Buat dulu di Recipe & HPP.');
+</div></div>`},'🧾<br>Belum ada menu.<br>Buat dulu di Recipe & HPP.');
 renderSalesSummary();
 }
 function setSales(id,value){
 if(String(value).trim()==='')delete sales[id];else sales[id]=value;
-save();
+save();renderHeroStats();
 const r=recipeById(id);
 if(r){
 const qty=soldQty(r);
@@ -615,7 +757,7 @@ $('theoreticalUsage').innerHTML=theoItems.length?theoItems.map(m=>
 }
 function resetSales(){
 if(!confirm('Reset semua penjualan menu?'))return;
-sales={};$('salesSearch').value='';save();renderSales();
+sales={};$('salesSearch').value='';save();renderSales();renderHeroStats();
 }
 /* BACKUP */
 function exportBackup(){
@@ -637,20 +779,23 @@ reader.onload=()=>{
 try{
 const data=JSON.parse(reader.result);
 if(!data||!Array.isArray(data.master)||!Array.isArray(data.recipes))throw new Error('format salah');
-if(!confirm('Import backup ini? Data yang sekarang akan diganti semua.'))return;
+if(!confirm('Import backup ini? Data yang sekarang akan diganti semua. Data yang tidak valid akan dibersihkan.'))return;
 master=data.master;recipes=data.recipes;so=data.so||{};sales=data.sales||{};
 cleanData();batalMaster();batalRecipe();
-if(data.dates){if(data.dates.soTgl)$('soTgl').value=data.dates.soTgl;if(data.dates.salesTgl)$('salesTgl').value=data.dates.salesTgl}
+if(data.dates){
+if(validDate(data.dates.soTgl))$('soTgl').value=data.dates.soTgl;
+if(validDate(data.dates.salesTgl))$('salesTgl').value=data.dates.salesTgl;
+}
 save();renderAll();alert('Backup berhasil di-import.');
 }catch(e){alert('File backup tidak valid.')}
 };
+reader.onerror=()=>alert('File backup gagal dibaca.');
 reader.readAsText(file);
 }
 /* COPY */
 function fmtDate(v){
-if(!v)return '-';
+if(!validDate(v))return '-';
 const p=v.split('-').map(Number);
-if(p.length!==3||p.some(isNaN))return '-';
 return new Date(p[0],p[1]-1,p[2]).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
 }
 function fallbackCopy(text){
@@ -687,6 +832,11 @@ copyText(lines.join('\n'));
 function copySO(){
 const filled=sortedByCategory(master.filter(m=>soFilled(soData(m.id))));
 if(!filled.length)return alert('Belum ada SO yang diisi.');
+const bermasalah=filled.filter(m=>{
+const d=soData(m.id);
+return sisaBersih(m,d)<0||closingTotal(m,d)<0||usageSO(m,d)<0;
+});
+if(bermasalah.length&&!confirm('⚠️ Ada angka minus (sisa bersih / closing / usage): '+bermasalah.map(m=>m.nama).join(', ')+'. Cek timbangan dan berat wadahnya. Tetap salin?'))return;
 const lines=['*SO DAILY*',`Tanggal : ${fmtDate(val('soTgl'))}`,'','Format: Opening + GR - Spoil - Closing Total = Usage','Closing Total = (Utuh x Isi Kemasan) + (Terpakai - Berat Wadah)',''];
 let last='';
 filled.forEach(m=>{
@@ -700,6 +850,8 @@ copyText(lines.join('\n'));
 function copySales(){
 const sold=sortedByCategory(menuRecipes().filter(r=>soldQty(r)>0));
 if(!sold.length)return alert('Belum ada penjualan yang diisi.');
+const incomplete=sold.filter(r=>recipeMissing(r).length);
+if(incomplete.length&&!confirm('Ada HPP yang belum lengkap: '+incomplete.map(r=>r.nama).join(', ')+'. Usage teoritisnya juga belum final. Tetap salin?'))return;
 let cup=0,omzet=0,hppTotal=0;
 const lines=['*PENJUALAN MENU*',`Tanggal : ${fmtDate(val('salesTgl'))}`,''];let last='';
 sold.forEach(r=>{
@@ -716,18 +868,22 @@ copyText(lines.join('\n'));
 function toDateInput(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function renderAll(){
 renderMaster();renderRecipes();renderSummary();renderSO();renderSales();
-refreshIngredientOptions();
+refreshIngredientOptions();renderHeroStats();
 }
 ['soTgl','salesTgl'].forEach(id=>$(id).addEventListener('change',save));
 window.addEventListener('storage',e=>{
 if(!['cs_master','cs_recipes','cs_so','cs_sales'].includes(e.key))return;
 master=load('cs_master',[]);recipes=load('cs_recipes',[]);so=load('cs_so',{});sales=load('cs_sales',{});
-cleanData();renderAll();
+cleanData();
+const active=document.activeElement;
+const lagiNgetik=active&&['INPUT','SELECT','TEXTAREA'].includes(active.tagName);
+if(!lagiNgetik)renderAll();
 });
 window.addEventListener('DOMContentLoaded',()=>{
 const today=toDateInput(new Date()),dates=load('cs_dates',{});
 if(dates.savedOn===today){
-$('soTgl').value=dates.soTgl||today;$('salesTgl').value=dates.salesTgl||today;
+$('soTgl').value=validDate(dates.soTgl)?dates.soTgl:today;
+$('salesTgl').value=validDate(dates.salesTgl)?dates.salesTgl:today;
 }else{
 $('soTgl').value=today;$('salesTgl').value=today;
 }
