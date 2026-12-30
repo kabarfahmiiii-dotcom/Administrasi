@@ -3,185 +3,145 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#1C1C1C">
+<meta name="theme-color" content="#402A1E">
 <title>Coffee Shop Sheets</title>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,700;9..144,900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 :root{
---ink:#1C1C1C;--steel:#2B2B2B;--paper:#FAFAF8;--bg:#E8E8E6;
---gray:#6E6E6A;--line:#CFCFCA;--soft:#ECECE8;--soft2:#DEDEDA;
+--green:#402A1E;--green2:#7A4A2B;--cream:#FAF3EA;--paper:#FFFDF9;
+--line:#EADBC8;--gold:#E08A4C;--red:#B42318;--ink:#33241A;
+--shadow:0 10px 30px rgba(64,42,30,.12),0 2px 8px rgba(64,42,30,.07);
+--shadowSm:0 4px 14px rgba(64,42,30,.09);
 }
 body{
 background:
-linear-gradient(rgba(28,28,28,.045) 1px,transparent 1px),
-linear-gradient(90deg,rgba(28,28,28,.045) 1px,transparent 1px),
-var(--bg);
-background-size:28px 28px;
-font-family:'Inter',sans-serif;color:var(--ink);
+radial-gradient(600px 300px at 110% -5%,rgba(224,138,76,.24),transparent 60%),
+radial-gradient(500px 300px at -10% 20%,rgba(122,74,43,.16),transparent 60%),
+var(--cream);
+font-family:'Plus Jakarta Sans',sans-serif;color:var(--ink);
 padding-bottom:48px;min-height:100vh;
 }
-.wrap{max-width:820px;margin:0 auto;padding:18px 16px}
-/* HEADER — plat besi */
+.wrap{max-width:820px;margin:0 auto;padding:16px}
 header{
-position:relative;color:#F2F2F0;border-radius:6px;
-background:
-radial-gradient(circle at 14px 14px,#8A8A86 3.5px,#3A3A3A 4.5px,transparent 5.5px),
-radial-gradient(circle at calc(100% - 14px) 14px,#8A8A86 3.5px,#3A3A3A 4.5px,transparent 5.5px),
-linear-gradient(180deg,#333331,#1C1C1C 70%);
-padding:24px 22px 0;
-box-shadow:0 14px 30px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.14);
+position:relative;overflow:hidden;border-radius:28px;color:#FBF1E4;
+background:linear-gradient(140deg,#2A1A12 0%,var(--green) 45%,var(--green2) 100%);
+padding:26px 22px 20px;box-shadow:0 18px 40px rgba(42,26,18,.38);
 }
-.heroBean{
-position:absolute;right:18px;top:20px;font-family:'IBM Plex Mono',monospace;
-font-size:10.5px;font-weight:700;letter-spacing:.2em;color:#CFCFCA;
-border:1px solid #555550;padding:5px 9px;border-radius:3px;
-}
-.top{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.3em;font-weight:600;color:#A9A9A4}
-h1{
-font-family:'Oswald',sans-serif;font-weight:700;font-size:42px;line-height:1;
-margin:10px 0 8px;letter-spacing:.02em;text-transform:uppercase;
-}
-.sub{font-family:'IBM Plex Mono',monospace;font-size:12px;color:#B9B9B4}
-.heroStats{display:grid;grid-template-columns:repeat(4,1fr);margin:22px -22px 0;border-top:1px solid #444440}
-.heroStat{padding:14px 6px;text-align:center;border-right:1px solid #3A3A37;background:rgba(255,255,255,.03)}
-.heroStat:last-child{border-right:none}
-.heroStat b{display:block;font-family:'IBM Plex Mono',monospace;font-size:22px;font-weight:700;line-height:1;overflow-wrap:anywhere}
-.heroStat small{display:block;font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#9A9A95;margin-top:7px}
-/* NAV — panel kontrol */
+header::before,header::after{content:"";position:absolute;border-radius:50%;border:1.5px solid rgba(251,241,228,.16);pointer-events:none}
+header::before{width:260px;height:260px;right:-90px;top:-120px}
+header::after{width:170px;height:170px;right:-30px;top:-60px}
+.heroBean{position:absolute;right:18px;top:16px;font-size:44px;opacity:.9;transform:rotate(12deg);pointer-events:none}
+.top{font-size:11px;letter-spacing:.24em;font-weight:700;color:var(--gold)}
+h1{font-family:'Fraunces',serif;font-weight:900;font-size:40px;line-height:1.02;margin:8px 0 6px;letter-spacing:-.01em}
+.sub{font-size:13.5px;opacity:.88;max-width:85%}
+.heroStats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px;position:relative;z-index:1}
+.heroStat{background:rgba(251,241,228,.10);border:1px solid rgba(251,241,228,.18);border-radius:16px;padding:12px 8px;text-align:center}
+.heroStat b{display:block;font-size:21px;line-height:1;overflow-wrap:anywhere}
+.heroStat small{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;opacity:.8;margin-top:5px;font-weight:700}
 .nav{
-display:flex;gap:0;margin-top:16px;overflow-x:auto;padding:0;
+display:flex;gap:8px;margin-top:14px;overflow-x:auto;padding:6px;
 position:sticky;top:10px;z-index:50;scrollbar-width:none;
-background:var(--steel);border-radius:6px;box-shadow:0 10px 22px rgba(0,0,0,.22);
+background:rgba(255,253,249,.88);backdrop-filter:blur(12px);
+border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadowSm);
 }
 .nav::-webkit-scrollbar{display:none}
 .navBtn{
-flex:0 0 auto;padding:14px 16px;border:none;border-right:1px solid #444440;background:transparent;
-font-family:'Oswald',sans-serif;font-weight:600;font-size:13px;letter-spacing:.12em;
-text-transform:uppercase;cursor:pointer;color:#B9B9B4;white-space:nowrap;
-transition:background .18s,color .18s;
+flex:0 0 auto;padding:12px 16px;border-radius:14px;border:none;background:transparent;
+font-family:inherit;font-weight:800;font-size:13px;cursor:pointer;color:var(--ink);
+transition:all .22s ease;white-space:nowrap;
 }
-.navBtn:last-child{border-right:none}
-.navBtn.active{background:#F2F2F0;color:var(--ink);box-shadow:inset 0 -4px 0 var(--ink)}
+.navBtn:active{transform:scale(.96)}
+.navBtn.active{background:linear-gradient(140deg,var(--green),var(--green2));color:#fff;box-shadow:0 8px 18px rgba(64,42,30,.32)}
 .page{display:none}
-.page.active{display:block;animation:fadeUp .25s ease both}
-@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-/* CARD & FORM */
-.card{
-background:var(--paper);border:1px solid var(--line);border-radius:6px;
-padding:20px;margin-top:16px;box-shadow:inset 0 4px 0 var(--ink),0 4px 14px rgba(0,0,0,.06);
-}
-.card h3{
-font-family:'Oswald',sans-serif;font-size:16px;font-weight:600;letter-spacing:.14em;
-text-transform:uppercase;display:flex;align-items:center;gap:10px;
-}
-.card h3::before{content:"";width:22px;height:8px;flex:0 0 22px;
-background:repeating-linear-gradient(-45deg,var(--ink) 0 5px,#fff 5px 10px);border:1px solid var(--ink)}
-label{
-font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;letter-spacing:.16em;
-text-transform:uppercase;display:block;margin:16px 0 6px;color:#4A4A46;
-}
+.page.active{display:block;animation:fadeUp .35s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:20px;margin-top:16px;box-shadow:var(--shadow)}
+.card h3{font-size:16px;font-weight:800}
+label{font-size:12px;font-weight:700;display:block;margin:14px 0 6px;color:#6B4A35}
 input,select{
-width:100%;min-width:0;padding:12px;border:1.5px solid #B9B9B4;border-radius:4px;
-font-family:inherit;font-size:16px;background:#F4F4F1;color:var(--ink);outline:none;
-box-shadow:inset 0 2px 4px rgba(0,0,0,.06);
-transition:border-color .18s,background .18s;
+width:100%;min-width:0;padding:13px 14px;border:1.5px solid var(--line);border-radius:14px;
+font-family:inherit;font-size:16px;background:#fff;color:var(--ink);outline:none;
+transition:border-color .18s,box-shadow .18s;
 }
-input:focus,select:focus{border-color:var(--ink);background:#fff}
+input:focus,select:focus{border-color:var(--green2);box-shadow:0 0 0 4px rgba(122,74,43,.16)}
 input:disabled{opacity:.45}
-.hint{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--gray);margin-top:10px;line-height:1.7}
-.warn{
-background:repeating-linear-gradient(-45deg,#fff 0 12px,var(--soft) 12px 24px);
-border:1.5px solid var(--ink);border-radius:4px;padding:11px 13px;
-font-size:12.5px;font-weight:600;margin-top:12px;line-height:1.55;
-}
-.formGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 12px}
-.search{margin-top:16px}
-.search span{display:none}
-.search input{background:var(--paper);border-color:var(--line)}
-/* LIST */
+.hint{font-size:11.5px;opacity:.68;margin-top:8px;line-height:1.6}
+.warn{background:#FFF3CD;border:1.5px solid #F0D48A;color:#7A4A00;border-radius:14px;padding:11px 13px;font-size:12px;font-weight:700;margin-top:10px;line-height:1.5}
+.formGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 10px}
+.search{margin-top:16px;position:relative}
+.search input{padding-left:42px;border-radius:999px;box-shadow:var(--shadowSm)}
+.search span{position:absolute;left:15px;top:15px;font-size:15px;pointer-events:none}
 .groupHead{
-margin:28px 0 10px;font-family:'Oswald',sans-serif;font-weight:600;font-size:15px;
-letter-spacing:.2em;display:flex;align-items:center;gap:12px;
+margin:24px 0 10px;padding:12px 16px;border-radius:16px;font-weight:800;font-size:13px;
+letter-spacing:.06em;display:flex;justify-content:space-between;align-items:center;gap:10px;
+background:linear-gradient(140deg,var(--green),var(--green2));color:#fff;
+box-shadow:0 8px 20px rgba(64,42,30,.28);
 }
-.groupHead::before{content:"";width:34px;height:10px;flex:0 0 34px;
-background:repeating-linear-gradient(-45deg,var(--ink) 0 6px,transparent 6px 12px)}
-.groupHead::after{content:"";flex:1;height:2px;background:var(--ink);order:3}
-.groupHead span:first-child{overflow-wrap:anywhere;order:2}
-.groupHead span:last-child{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--gray);flex:0 0 auto;order:4;letter-spacing:.06em}
+.groupHead span:first-child{overflow-wrap:anywhere}
+.groupHead span:last-child{background:rgba(255,255,255,.18);padding:3px 10px;border-radius:999px;font-size:11px;flex:0 0 auto}
 .item{
-background:var(--paper);border:1px solid var(--line);border-radius:6px;
-padding:17px;margin-bottom:10px;box-shadow:0 3px 10px rgba(0,0,0,.05);
+background:var(--paper);border:1px solid var(--line);border-radius:20px;
+padding:16px;margin-bottom:10px;box-shadow:var(--shadowSm);
+transition:border-color .2s,background .2s;
 }
-.item.active{border-color:var(--ink);box-shadow:inset 5px 0 0 var(--ink),0 3px 10px rgba(0,0,0,.06)}
-.itemTop{display:flex;gap:8px;align-items:flex-start}
+.item.active{background:linear-gradient(160deg,#FBF0E0,#F6E3CB);border-color:#DDB98F}
+.itemTop{display:flex;gap:10px;align-items:flex-start}
 .info{flex:1;min-width:0}
-.name{font-family:'Oswald',sans-serif;font-weight:600;font-size:19px;line-height:1.15;letter-spacing:.03em;text-transform:uppercase;overflow-wrap:anywhere}
-.meta{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--gray);margin-top:6px;line-height:1.75;overflow-wrap:anywhere}
+.name{font-weight:800;font-size:16px;line-height:1.25;overflow-wrap:anywhere}
+.meta{font-size:11.5px;opacity:.68;margin-top:4px;line-height:1.65;overflow-wrap:anywhere}
 .iconBtn{
-flex:0 0 auto;padding:7px 11px;border:1.5px solid var(--ink);border-radius:3px;
-background:#fff;cursor:pointer;font-family:'IBM Plex Mono',monospace;
-font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);
+width:38px;height:38px;flex:0 0 38px;border-radius:12px;border:1.5px solid var(--line);
+background:#fff;cursor:pointer;font-size:15px;transition:transform .15s;
 }
-.iconBtn:active{background:var(--ink);color:#fff}
-.iconBtn.del{border-color:#B9B9B4;color:var(--gray)}
-.rows{margin-top:12px;border-top:2px solid var(--ink)}
-.row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.iconBtn:active{transform:scale(.92)}
+.iconBtn.del{border-color:#F0C4C0;color:var(--red);background:#FFF7F6}
+.rows{margin-top:12px;border-top:1px dashed var(--line)}
+.row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #F3E9DC;font-size:13.5px}
 .row>span:first-child{min-width:0;overflow-wrap:anywhere}
-.row>span:last-child{flex:0 0 auto;font-family:'IBM Plex Mono',monospace;font-size:13px}
-.row small{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--gray)}
-.stats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:14px}
-.box{
-border-radius:4px;padding:13px 6px;text-align:center;min-width:0;
-background:linear-gradient(180deg,#F4F4F1,var(--soft));border:1px solid var(--line);
-}
-.box.dark{background:linear-gradient(180deg,#333331,var(--ink));color:#fff;border-color:var(--ink)}
-.box.minus{background:repeating-linear-gradient(-45deg,#2B2B2B 0 9px,#4A4A46 9px 18px);color:#fff;border-color:var(--ink)}
-.box small{display:block;font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;letter-spacing:.18em;opacity:.7;margin-bottom:6px}
-.box b{font-family:'IBM Plex Mono',monospace;font-size:16.5px;font-weight:700;overflow-wrap:anywhere}
+.row>span:last-child{flex:0 0 auto}
+.row small{opacity:.62}
+.stats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:12px}
+.box{border-radius:16px;padding:12px 6px;text-align:center;background:#F3E2CE;min-width:0}
+.box.dark{background:linear-gradient(140deg,var(--green),var(--green2));color:#fff;box-shadow:0 8px 18px rgba(64,42,30,.28)}
+.box.minus{background:linear-gradient(140deg,#8F1D14,var(--red));color:#fff}
+.box small{display:block;font-size:10px;font-weight:800;letter-spacing:.07em;opacity:.85;margin-bottom:4px}
+.box b{font-size:17px;overflow-wrap:anywhere}
 .grid3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:12px}
-.field label{margin:0 0 5px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.field input{text-align:center;padding:12px 2px;font-weight:700;font-family:'IBM Plex Mono',monospace}
-.field.spoil input{background:repeating-linear-gradient(-45deg,#fff 0 10px,var(--soft) 10px 20px)}
-.unit{font-family:'IBM Plex Mono',monospace;font-size:10px;text-align:center;color:var(--gray);margin-top:5px;letter-spacing:.14em}
-.ingRow{display:grid;grid-template-columns:minmax(0,1fr) 96px auto;gap:8px;margin-top:10px;align-items:start}
-.ingQty{font-family:'IBM Plex Mono',monospace;font-weight:700;text-align:center}
+.field label{margin:0 0 5px;font-size:10.5px;text-align:center;white-space:nowrap;letter-spacing:.04em;overflow:hidden;text-overflow:ellipsis}
+.field input{text-align:center;padding:12px 2px;font-weight:800;border-radius:14px}
+.field.spoil input{border-color:#F0C4C0;background:#FFF7F6}
+.unit{font-size:11px;text-align:center;opacity:.65;margin-top:5px;font-weight:600}
+.ingRow{display:grid;grid-template-columns:minmax(0,1fr) 96px 38px;gap:8px;margin-top:10px;align-items:start}
 .empty{
-background:rgba(250,250,248,.6);border:1.5px dashed #A9A9A4;border-radius:6px;
-padding:30px 18px;text-align:center;margin-top:16px;
-font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em;line-height:1.9;color:var(--gray);
+background:rgba(255,253,249,.7);border:1.5px dashed #D8BEA3;border-radius:20px;
+padding:30px 18px;text-align:center;margin-top:16px;font-size:13.5px;line-height:1.7;color:#8A6A52;
 }
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
 .btn{
-padding:14px 8px;border:1.5px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);
-font-family:'Oswald',sans-serif;font-weight:600;font-size:13px;letter-spacing:.14em;
-text-transform:uppercase;cursor:pointer;transition:transform .12s,background .18s;
+padding:15px 8px;border-radius:16px;font-family:inherit;font-weight:800;font-size:13.5px;
+cursor:pointer;border:1.5px solid var(--green);background:#fff;color:var(--green);
+transition:transform .15s;
 }
-.btn:active{transform:translateY(2px)}
+.btn:active{transform:scale(.97)}
 .btn-all{
-background:linear-gradient(180deg,#333331,var(--ink));color:#fff;grid-column:span 2;
-font-size:14px;padding:16px;box-shadow:0 6px 0 #A9A9A4;
+background:linear-gradient(140deg,var(--green),var(--green2));color:#fff;border:none;
+grid-column:span 2;font-size:15px;padding:17px;box-shadow:0 12px 24px rgba(64,42,30,.32);
 }
-.btn-all:active{box-shadow:0 2px 0 #A9A9A4}
-.btn-danger{
-color:#fff;grid-column:span 2;border-color:var(--ink);
-background:repeating-linear-gradient(-45deg,#2B2B2B 0 10px,#454542 10px 20px);
-}
+.btn-danger{color:#fff;background:linear-gradient(140deg,#8F1D14,var(--red));border:none;grid-column:span 2}
 @media(max-width:600px){
-h1{font-size:34px}
+h1{font-size:34px}.sub{max-width:100%}
 .heroStats{grid-template-columns:repeat(2,1fr)}
-.heroStat:nth-child(2){border-right:none}
-.heroStat:nth-child(1),.heroStat:nth-child(2){border-bottom:1px solid #3A3A37}
-.field label{font-size:8.5px}
+.field label{font-size:9.5px}
 }
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-<div class="heroBean">UNIT 01</div>
-<div class="top">COFFEE SHOP / OPERASIONAL</div>
-<h1 id="pageTitle">Master Bahan</h1>
+<div class="heroBean">☕</div>
+<div class="top">COFFEE SHOP SHEETS</div>
+<h1 id="pageTitle">Master Bahan.</h1>
 <div class="sub" id="pageSub">Cost per unit = harga beli / isi kemasan.</div>
 <div class="heroStats">
 <div class="heroStat"><b id="statBahan">0</b><small>Bahan</small></div>
@@ -192,15 +152,15 @@ h1{font-size:34px}
 </header>
 
 <div class="nav">
-<button type="button" class="navBtn active" data-page="MASTER" onclick="setPage('MASTER')">Master Bahan</button>
-<button type="button" class="navBtn" data-page="RECIPE" onclick="setPage('RECIPE')">Recipe &amp; HPP</button>
-<button type="button" class="navBtn" data-page="SUMMARY" onclick="setPage('SUMMARY')">Ringkasan HPP</button>
-<button type="button" class="navBtn" data-page="SO" onclick="setPage('SO')">SO Daily</button>
-<button type="button" class="navBtn" data-page="SALES" onclick="setPage('SALES')">Penjualan</button>
+<button type="button" class="navBtn active" data-page="MASTER" onclick="setPage('MASTER')">🧺 Master Bahan</button>
+<button type="button" class="navBtn" data-page="RECIPE" onclick="setPage('RECIPE')">📖 Recipe &amp; HPP</button>
+<button type="button" class="navBtn" data-page="SUMMARY" onclick="setPage('SUMMARY')">📊 Ringkasan HPP</button>
+<button type="button" class="navBtn" data-page="SO" onclick="setPage('SO')">✅ SO Daily</button>
+<button type="button" class="navBtn" data-page="SALES" onclick="setPage('SALES')">🧾 Penjualan Menu</button>
 </div>
 
 <section class="page active" id="pageMASTER">
-<div class="card"><h3 id="masterFormTitle">Tambah Bahan</h3>
+<div class="card"><h3 id="masterFormTitle">➕ Tambah Bahan</h3>
 <div class="formGrid">
 <div><label>Kategori</label><input id="mKategori" placeholder="BEANS / MILK / SYRUP"></div>
 <div><label>Nama Bahan *</label><input id="mNama" placeholder="Nama bahan"></div>
@@ -218,12 +178,12 @@ h1{font-size:34px}
 </div>
 <div class="hint">Angka format Indonesia: 1.000 = seribu, 150.000 = seratus lima puluh ribu, 1,5 = satu setengah.</div>
 </div>
-<div class="search"><span></span><input id="masterSearch" type="search" placeholder="Cari bahan..." oninput="renderMaster()"></div>
+<div class="search"><span>🔍</span><input id="masterSearch" type="search" placeholder="Cari bahan..." oninput="renderMaster()"></div>
 <div id="masterList"></div>
 </section>
 
 <section class="page" id="pageRECIPE">
-<div class="card"><h3 id="recipeFormTitle">Tambah Recipe / Menu</h3>
+<div class="card"><h3 id="recipeFormTitle">➕ Tambah Recipe / Menu</h3>
 <div class="formGrid">
 <div><label>Kategori</label><input id="rKategori" placeholder="WIP / COFFEE / NON COFFEE"></div>
 <div><label>Nama Menu *</label><input id="rNama" placeholder="Nama menu / WIP"></div>
@@ -241,54 +201,54 @@ h1{font-size:34px}
 </div>
 <div class="hint">Bahan bisa dipilih dari Master Bahan atau WIP yang sudah dibuat. Buat WIP dulu, baru menu yang memakai WIP itu.</div>
 </div>
-<div class="search"><span></span><input id="recipeSearch" type="search" placeholder="Cari menu / WIP..." oninput="renderRecipes()"></div>
+<div class="search"><span>🔍</span><input id="recipeSearch" type="search" placeholder="Cari menu / WIP..." oninput="renderRecipes()"></div>
 <div id="recipeList"></div>
 </section>
 
 <section class="page" id="pageSUMMARY">
-<div class="search"><span></span><input id="summarySearch" type="search" placeholder="Cari menu..." oninput="renderSummary()"></div>
+<div class="search"><span>🔍</span><input id="summarySearch" type="search" placeholder="Cari menu..." oninput="renderSummary()"></div>
 <div id="summaryList"></div>
-<div class="actions"><button type="button" class="btn btn-all" onclick="copySummary()">Salin Ringkasan HPP</button></div>
+<div class="actions"><button type="button" class="btn btn-all" onclick="copySummary()">📋 Salin Ringkasan HPP</button></div>
 </section>
 
 <section class="page" id="pageSO">
 <div class="card">
-<label for="soTgl" style="margin-top:0">Tanggal</label><input id="soTgl" type="date">
+<label for="soTgl" style="margin-top:0">📅 Tanggal</label><input id="soTgl" type="date">
 <div class="hint">Barang SO diambil dari Master Bahan. Closing Terpakai ditimbang sekalian wadah. GR tetap satuan gr/ml/pcs.</div>
 </div>
-<div class="search"><span></span><input id="soSearch" type="search" placeholder="Cari barang..." oninput="renderSO()"></div>
+<div class="search"><span>🔍</span><input id="soSearch" type="search" placeholder="Cari barang..." oninput="renderSO()"></div>
 <div id="soList"></div>
-<div class="card"><h3>Ringkasan SO Daily</h3><div id="soSummary" style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;line-height:2.1;margin-top:12px"></div></div>
+<div class="card"><h3>🧾 Ringkasan SO Daily</h3><div id="soSummary" style="font-size:13px;line-height:1.9;margin-top:10px"></div></div>
 <div class="actions">
-<button type="button" class="btn btn-all" onclick="copySO()">Salin Pesan SO Daily</button>
+<button type="button" class="btn btn-all" onclick="copySO()">📋 Salin Pesan SO Daily</button>
 <button type="button" class="btn" onclick="closingJadiOpening()">Closing Jadi Opening Besok</button>
-<button type="button" class="btn" onclick="resetSOHariIni()">Reset Hari Ini</button>
+<button type="button" class="btn" onclick="resetSOHariIni()" style="color:#B42318;border-color:#F0C4C0">Reset Hari Ini</button>
 <button type="button" class="btn btn-danger" onclick="resetSemuaSO()">Reset Semua SO</button>
 </div>
 </section>
 
 <section class="page" id="pageSALES">
 <div class="card">
-<label for="salesTgl" style="margin-top:0">Tanggal Penjualan</label><input id="salesTgl" type="date">
+<label for="salesTgl" style="margin-top:0">📅 Tanggal Penjualan</label><input id="salesTgl" type="date">
 <div class="hint">Isi jumlah menu terjual. Omzet, HPP, margin, dan usage teoritis bahan dihitung otomatis dari recipe.</div>
 </div>
-<div class="search"><span></span><input id="salesSearch" type="search" placeholder="Cari menu..." oninput="renderSales()"></div>
+<div class="search"><span>🔍</span><input id="salesSearch" type="search" placeholder="Cari menu..." oninput="renderSales()"></div>
 <div id="salesList"></div>
-<div class="card"><h3>Ringkasan Penjualan</h3><div id="salesSummary"></div></div>
-<div class="card"><h3>Usage Teoritis Bahan</h3><div id="theoreticalUsage" style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;line-height:2.1;margin-top:12px"></div>
+<div class="card"><h3>💰 Ringkasan Penjualan</h3><div id="salesSummary"></div></div>
+<div class="card"><h3>⚖️ Usage Teoritis Bahan</h3><div id="theoreticalUsage" style="font-size:13px;line-height:1.9;margin-top:10px"></div>
 <div class="hint">WIP dipecah lagi ke bahan mentahnya. Bandingkan dengan Usage aktual di SO Daily buat lihat selisih.</div></div>
 <div class="actions">
-<button type="button" class="btn btn-all" onclick="copySales()">Salin Penjualan Menu</button>
+<button type="button" class="btn btn-all" onclick="copySales()">📋 Salin Penjualan Menu</button>
 <button type="button" class="btn btn-danger" onclick="resetSales()">Reset Penjualan</button>
 </div>
 </section>
 
 <div class="card">
-<h3>Backup Data</h3>
+<h3>💾 Backup Data</h3>
 <div class="hint">Data tersimpan di browser HP ini. Export berkala biar nggak hilang kalau cache dibersihkan atau ganti HP.</div>
 <div class="actions">
-<button type="button" class="btn" onclick="exportBackup()">Export Backup</button>
-<button type="button" class="btn" onclick="$('importFile').click()">Import Backup</button>
+<button type="button" class="btn" onclick="exportBackup()">⬇️ Export Backup</button>
+<button type="button" class="btn" onclick="$('importFile').click()">⬆️ Import Backup</button>
 <input id="importFile" type="file" accept="application/json,.json" style="display:none" onchange="importBackup(this)">
 </div>
 </div>
@@ -369,15 +329,15 @@ localStorage.setItem('cs_sales',JSON.stringify(sales));
 localStorage.setItem('cs_dates',JSON.stringify({soTgl:val('soTgl'),salesTgl:val('salesTgl'),savedOn:toDateInput(new Date())}));
 saveWarned=false;
 }catch(e){
-if(!saveWarned){saveWarned=true;alert('Data gagal disimpan di browser (penyimpanan penuh / mode privat). Segera Export Backup di bagian bawah.')}
+if(!saveWarned){saveWarned=true;alert('⚠️ Data gagal disimpan di browser (penyimpanan penuh / mode privat). Segera Export Backup di bagian bawah.')}
 }
 }
 const PAGE_INFO={
-MASTER:['Master Bahan','Cost per unit = harga beli / isi kemasan.'],
-RECIPE:['Recipe & HPP','Subtotal = qty resep x cost per unit.'],
-SUMMARY:['Ringkasan HPP','Beverage Cost = HPP / harga jual.'],
-SO:['SO Daily','Opening + GR - Spoil - Closing = Usage.'],
-SALES:['Penjualan Menu','Usage teoritis dihitung dari recipe menu terjual.']
+MASTER:['Master Bahan.','Cost per unit = harga beli / isi kemasan.'],
+RECIPE:['Recipe & HPP.','Subtotal = qty resep × cost per unit.'],
+SUMMARY:['Ringkasan HPP.','Beverage Cost = HPP / harga jual.'],
+SO:['SO Daily.','Opening + GR - Spoil - Closing = Usage.'],
+SALES:['Penjualan Menu.','Usage teoritis dihitung dari recipe menu terjual.']
 };
 function setPage(p){
 document.querySelectorAll('.page').forEach(el=>el.classList.toggle('active',el.id==='page'+p));
@@ -396,7 +356,7 @@ if(!sorted.length)return `<div class="empty">${emptyText}</div>`;
 let html='',last='';
 sorted.forEach(it=>{
 const cat=(it.kategori||'LAINNYA').toUpperCase();
-if(cat!==last){last=cat;html+=`<div class="groupHead"><span>${esc(cat)}</span><span>${sorted.filter(x=>(x.kategori||'LAINNYA').toUpperCase()===cat).length} ITEM</span></div>`}
+if(cat!==last){last=cat;html+=`<div class="groupHead"><span>${esc(cat)}</span><span>${sorted.filter(x=>(x.kategori||'LAINNYA').toUpperCase()===cat).length} item</span></div>`}
 html+=renderItem(it);
 });
 return html;
@@ -407,7 +367,6 @@ $('statMenu').textContent=recipes.filter(r=>r.jenis!=='WIP').length;
 $('statWip').textContent=recipes.filter(r=>r.jenis==='WIP').length;
 $('statCup').textContent=fmtID(recipes.filter(r=>r.jenis!=='WIP').reduce((s,r)=>s+pos(sales[r.id]),0));
 }
-/* MASTER */
 const masterById=id=>master.find(x=>x.id===id);
 const costPerUnitMaster=m=>num(m.isi)>0?num(m.cost)/num(m.isi):0;
 function simpanMaster(){
@@ -434,13 +393,13 @@ const it=masterById(id);if(!it)return;editMasterId=id;
 $('mKategori').value=it.kategori;$('mNama').value=it.nama;$('mBrand').value=it.brand||'';
 $('mSupplier').value=it.supplier||'';$('mContact').value=it.contact||'';$('mUnit').value=it.unit;
 $('mIsi').value=it.isi;$('mCost').value=it.cost;$('mWadah').value=it.wadah||'';
-$('masterFormTitle').textContent='Edit Bahan';$('btnMaster').textContent='Simpan Perubahan';$('btnBatalMaster').style.display='block';
+$('masterFormTitle').textContent='✏️ Edit Bahan';$('btnMaster').textContent='Simpan Perubahan';$('btnBatalMaster').style.display='block';
 window.scrollTo({top:0,behavior:'smooth'});
 }
 function batalMaster(){
 editMasterId=null;
 ['mKategori','mNama','mBrand','mSupplier','mContact','mIsi','mCost','mWadah'].forEach(id=>$(id).value='');
-$('mUnit').value='GR';$('masterFormTitle').textContent='Tambah Bahan';$('btnMaster').textContent='+ Tambah Bahan';$('btnBatalMaster').style.display='none';
+$('mUnit').value='GR';$('masterFormTitle').textContent='➕ Tambah Bahan';$('btnMaster').textContent='+ Tambah Bahan';$('btnBatalMaster').style.display='none';
 }
 function hapusMaster(id){
 const it=masterById(id);if(!it)return;
@@ -457,16 +416,15 @@ const f=master.filter(m=>!q||[m.nama,m.kategori,m.brand,m.supplier].join(' ').to
 $('masterList').innerHTML=groupHTML(f,m=>`
 <div class="item"><div class="itemTop"><div class="info">
 <div class="name">${esc(m.nama)}</div>
-<div class="meta">${esc(m.brand||'-')} / ${esc(m.supplier||'-')}${m.contact?' / '+esc(m.contact):''}<br>
-ISI ${fmtID(num(m.isi))} ${esc(m.unit)} — COST ${rp(num(m.cost))} — WADAH ${fmtID(num(m.wadah))} ${esc(m.unit)}</div>
+<div class="meta">${esc(m.brand||'-')} • ${esc(m.supplier||'-')}${m.contact?' • '+esc(m.contact):''}<br>
+Isi: ${fmtID(num(m.isi))} ${esc(m.unit)} • Cost: ${rp(num(m.cost))} • Berat wadah: ${fmtID(num(m.wadah))} ${esc(m.unit)}</div>
 </div>
-<button type="button" class="iconBtn" onclick="editMaster('${m.id}')">Edit</button>
-<button type="button" class="iconBtn del" onclick="hapusMaster('${m.id}')">Hapus</button></div>
+<button type="button" class="iconBtn" onclick="editMaster('${m.id}')">✏️</button>
+<button type="button" class="iconBtn del" onclick="hapusMaster('${m.id}')">🗑️</button></div>
 <div class="stats"><div class="box dark"><small>COST / UNIT</small><b>${rpUnit(costPerUnitMaster(m))}</b> / ${esc(m.unit)}</div>
 <div class="box"><small>ISI KEMASAN</small><b>${fmtID(num(m.isi))}</b> ${esc(m.unit)}</div></div></div>`,
-'BELUM ADA BAHAN.<br>Tambah bahan pertama dari form di atas.');
+'🧺<br>Belum ada bahan.<br>Tambah bahan pertama dari form di atas.');
 }
-/* RECIPE */
 const recipeById=id=>recipes.find(x=>x.id===id);
 function ingredientOptions(selected){
 let html='<option value="">Pilih bahan...</option>';
@@ -493,7 +451,7 @@ const div=document.createElement('div');div.className='ingRow';
 div.innerHTML=`<select class="ingSelect" onchange="this.closest('.ingRow').querySelector('.ingUnit').textContent=this.value?ingredientUnit(this.value):'unit'">${ingredientOptions(selected)}</select>
 <div><input class="ingQty" type="text" inputmode="decimal" placeholder="Qty" value="${esc(qty)}">
 <div class="unit ingUnit">${selected?esc(ingredientUnit(selected)):'unit'}</div></div>
-<button type="button" class="iconBtn del" onclick="this.parentElement.remove()">Hapus</button>`;
+<button type="button" class="iconBtn del" onclick="this.parentElement.remove()">×</button>`;
 $('ingRows').appendChild(div);
 }
 function toggleRecipeJenis(){
@@ -602,7 +560,7 @@ $('rHarga').value=r.harga||'';$('rYield').value=r.yieldQty||'';$('rYieldUnit').v
 toggleRecipeJenis();$('ingRows').innerHTML='';
 (r.bahan||[]).forEach(b=>tambahBarisBahan(b.ref,b.qty));
 if(!(r.bahan||[]).length)tambahBarisBahan();
-$('recipeFormTitle').textContent='Edit Recipe / Menu';$('btnRecipe').textContent='Simpan Perubahan';$('btnBatalRecipe').style.display='block';
+$('recipeFormTitle').textContent='✏️ Edit Recipe / Menu';$('btnRecipe').textContent='Simpan Perubahan';$('btnBatalRecipe').style.display='block';
 window.scrollTo({top:0,behavior:'smooth'});
 }
 function batalRecipe(){
@@ -610,7 +568,7 @@ editRecipeId=null;
 ['rKategori','rNama','rHarga','rYield'].forEach(id=>$(id).value='');
 $('rJenis').value='MENU';$('rYieldUnit').value='ML';toggleRecipeJenis();
 $('ingRows').innerHTML='';tambahBarisBahan();
-$('recipeFormTitle').textContent='Tambah Recipe / Menu';$('btnRecipe').textContent='+ Tambah Recipe';$('btnBatalRecipe').style.display='none';
+$('recipeFormTitle').textContent='➕ Tambah Recipe / Menu';$('btnRecipe').textContent='+ Tambah Recipe';$('btnBatalRecipe').style.display='none';
 }
 function hapusRecipe(id){
 const r=recipeById(id);if(!r)return;
@@ -626,32 +584,31 @@ const rows=recipeRows(r),missing=recipeMissing(r),hpp=rows.reduce((s,x)=>s+x.sub
 const harga=pos(r.harga),bev=harga>0?hpp/harga*100:0,margin=harga-hpp,gross=harga>0?margin/harga*100:0;
 return `<div class="item"><div class="itemTop"><div class="info">
 <div class="name">${esc(r.nama)}</div>
-<div class="meta">${esc(r.jenis)}${r.jenis==='WIP'?' — YIELD '+fmtID(num(r.yieldQty))+' '+esc(r.yieldUnit):''}</div></div>
-${showActions?`<button type="button" class="iconBtn" onclick="editRecipe('${r.id}')">Edit</button>
-<button type="button" class="iconBtn del" onclick="hapusRecipe('${r.id}')">Hapus</button>`:''}
+<div class="meta">${esc(r.jenis)}${r.jenis==='WIP'?' • Yield '+fmtID(num(r.yieldQty))+' '+esc(r.yieldUnit):''}</div></div>
+${showActions?`<button type="button" class="iconBtn" onclick="editRecipe('${r.id}')">✏️</button>
+<button type="button" class="iconBtn del" onclick="hapusRecipe('${r.id}')">🗑️</button>`:''}
 </div>
-${missing.length?`<div class="warn">HPP BELUM LENGKAP — ada bahan yang tidak ditemukan / muter, termasuk di dalam WIP. Angka di bawah belum final.</div>`:''}
-<div class="rows">${rows.map(x=>`<div class="row"><span>${esc(x.info.nama)}<br><small>${fmtID(x.qty)} ${esc(x.info.unit)} x ${rpUnit(x.info.costPerUnit)}</small></span><span style="text-align:right"><b>${rp(x.subtotal)}</b><br><small>${hpp>0?pct(x.subtotal/hpp*100):'-'}</small></span></div>`).join('')||'<div class="row">Bahan belum lengkap</div>'}</div>
+${missing.length?`<div class="warn">⚠️ HPP belum lengkap: ada bahan yang tidak ditemukan / muter, termasuk di dalam WIP. Angka di bawah belum final.</div>`:''}
+<div class="rows">${rows.map(x=>`<div class="row"><span>${esc(x.info.nama)}<br><small>${fmtID(x.qty)} ${esc(x.info.unit)} × ${rpUnit(x.info.costPerUnit)}</small></span><span style="text-align:right"><b>${rp(x.subtotal)}</b><br><small>${hpp>0?pct(x.subtotal/hpp*100):'-'}</small></span></div>`).join('')||'<div class="row">Bahan belum lengkap</div>'}</div>
 <div class="stats">
 <div class="box dark"><small>${r.jenis==='WIP'?'HPP / BATCH':'HARGA HPP'}</small><b>${rp(hpp)}</b></div>
 ${r.jenis==='WIP'
 ?`<div class="box"><small>COST / UNIT</small><b>${rpUnit(num(r.yieldQty)>0?hpp/num(r.yieldQty):0)}</b> / ${esc(r.yieldUnit)}</div>`
 :`<div class="box"><small>HARGA JUAL</small><b>${harga?rp(harga):'-'}</b></div>
 <div class="box"><small>BEVERAGE COST</small><b>${harga?pct(bev):'-'}</b></div>
-<div class="box"><small>MARGIN</small><b>${harga?rp(margin):'-'}</b>${harga?' / '+pct(gross):''}</div>`}
+<div class="box"><small>MARGIN</small><b>${harga?rp(margin):'-'}</b>${harga?' • '+pct(gross):''}</div>`}
 </div></div>`;
 }
 function renderRecipes(){
 const q=$('recipeSearch').value.trim().toLowerCase();
 const f=recipes.filter(r=>!q||[r.nama,r.kategori,r.jenis].join(' ').toLowerCase().includes(q));
-$('recipeList').innerHTML=groupHTML(f,r=>recipeCard(r,true),'BELUM ADA RECIPE.<br>Buat WIP dulu kalau ada, baru menu.');
+$('recipeList').innerHTML=groupHTML(f,r=>recipeCard(r,true),'📖<br>Belum ada recipe.<br>Buat WIP dulu kalau ada, baru menu.');
 }
 function renderSummary(){
 const q=$('summarySearch').value.trim().toLowerCase();
 const f=recipes.filter(r=>!q||[r.nama,r.kategori,r.jenis].join(' ').toLowerCase().includes(q));
-$('summaryList').innerHTML=groupHTML(f,r=>recipeCard(r,false),'BELUM ADA RECIPE UNTUK DIRINGKAS.');
+$('summaryList').innerHTML=groupHTML(f,r=>recipeCard(r,false),'📊<br>Belum ada recipe untuk diringkas.');
 }
-/* SO DAILY */
 function soData(id){
 if(!so[id]||typeof so[id]!=='object')so[id]={opening:'',gr:'',spoil:'',utuh:'',terpakai:''};
 return so[id];
@@ -672,22 +629,22 @@ $('soList').innerHTML=groupHTML(f,m=>{
 const d=soData(m.id),sisa=sisaBersih(m,d),close=closingTotal(m,d),use=usageSO(m,d);
 return `<div class="item ${soFilled(d)?'active':''}" id="soItem-${m.id}">
 <div class="name">${esc(m.nama)}</div>
-<div class="meta">ISI KEMASAN ${fmtID(num(m.isi))} ${esc(m.unit)} — BERAT WADAH ${fmtID(num(m.wadah))} ${esc(m.unit)}</div>
+<div class="meta">Isi kemasan: ${fmtID(num(m.isi))} ${esc(m.unit)} • Berat wadah: ${fmtID(num(m.wadah))} ${esc(m.unit)}</div>
 <div class="grid3">${soField(m,d,'opening','OPENING')}${soField(m,d,'gr','+ GR')}${soField(m,d,'spoil','- SPOIL','spoil')}</div>
 <div class="grid3">${soField(m,d,'utuh','CLOSING UTUH')}${soField(m,d,'terpakai','CLOSING TERPAKAI')}
-<div class="field"><label>SISA BERSIH</label><div class="box ${sisa<0?'minus':''}" id="sisa-${m.id}" style="padding:13px 2px;margin-top:0"><b>${fmtID(sisa)}</b></div><div class="unit">${esc(m.unit)}</div></div></div>
+<div class="field"><label>SISA BERSIH</label><div class="box ${sisa<0?'minus':''}" id="sisa-${m.id}" style="padding:14px 2px;margin-top:0"><b>${fmtID(sisa)}</b></div><div class="unit">${esc(m.unit)}</div></div></div>
 <div class="stats">
 <div class="box dark ${close<0?'minus':''}" id="closeBox-${m.id}"><small>CLOSING TOTAL</small><b id="close-${m.id}">${fmtID(close)}</b> ${esc(m.unit)}</div>
 <div class="box ${use<0?'minus':''}" id="useBox-${m.id}"><small>USAGE</small><b id="use-${m.id}">${fmtID(use)}</b> ${esc(m.unit)}</div>
-</div></div>`},'BELUM ADA BARANG.<br>Tambah dulu di Master Bahan.');
+</div></div>`},'✅<br>Belum ada barang.<br>Tambah dulu di Master Bahan.');
 renderSOSummary();
 }
 function renderSOSummary(){
 const filled=sortedByCategory(master.filter(m=>soFilled(soData(m.id))));
 $('soSummary').innerHTML=filled.length?filled.map(m=>{
 const d=soData(m.id);
-return `<div>${esc(m.nama)} : ${fmtID(num(d.opening))} + ${fmtID(pos(d.gr))} - ${fmtID(pos(d.spoil))} - ${fmtID(closingTotal(m,d))} = <b>${fmtID(usageSO(m,d))} ${esc(m.unit)}</b></div>`;
-}).join(''):'<div style="color:var(--gray)">Belum ada barang yang diisi.</div>';
+return `<div>• ${esc(m.nama)}: ${fmtID(num(d.opening))} + ${fmtID(pos(d.gr))} - ${fmtID(pos(d.spoil))} - ${fmtID(closingTotal(m,d))} = <b>${fmtID(usageSO(m,d))} ${esc(m.unit)}</b></div>`;
+}).join(''):'<div style="opacity:.7">Belum ada barang yang diisi.</div>';
 }
 function setSO(id,key,value){
 const m=masterById(id);if(!m)return;
@@ -724,7 +681,6 @@ function resetSemuaSO(){
 if(!confirm('Reset SEMUA SO Daily? Opening juga kosong. Daftar barang tetap dari Master.'))return;
 so={};$('soSearch').value='';save();renderSO();alert('SO Daily sudah kosong semua.');
 }
-/* SALES */
 const menuRecipes=()=>recipes.filter(r=>r.jenis!=='WIP');
 const soldQty=r=>pos(sales[r.id]);
 function renderSales(){
@@ -734,14 +690,14 @@ $('salesList').innerHTML=groupHTML(f,r=>{
 const hpp=recipeHPP(r),qty=soldQty(r),missing=recipeMissing(r);
 return `<div class="item ${qty>0?'active':''}" id="salesItem-${r.id}"><div class="itemTop">
 <div class="info"><div class="name">${esc(r.nama)}</div>
-<div class="meta">JUAL ${pos(r.harga)?rp(pos(r.harga)):'-'} — HPP ${rp(hpp)}${missing.length?' — HPP BELUM LENGKAP':''}</div></div>
+<div class="meta">Harga jual: ${pos(r.harga)?rp(pos(r.harga)):'-'} • HPP: ${rp(hpp)}${missing.length?' • ⚠️ HPP belum lengkap':''}</div></div>
 <div style="width:96px;flex:0 0 96px"><label style="margin-top:0;text-align:center">Terjual</label>
-<input type="text" inputmode="decimal" placeholder="0" value="${esc(sales[r.id]??'')}" oninput="setSales('${r.id}',this.value)" style="text-align:center;font-weight:700;font-family:'IBM Plex Mono',monospace">
-<div class="unit">CUP</div></div></div>
+<input type="text" inputmode="decimal" placeholder="0" value="${esc(sales[r.id]??'')}" oninput="setSales('${r.id}',this.value)" style="text-align:center;font-weight:800">
+<div class="unit">cup</div></div></div>
 <div class="stats">
 <div class="box dark"><small>OMZET</small><b id="omzet-${r.id}">${rp(qty*pos(r.harga))}</b></div>
 <div class="box"><small>TOTAL HPP</small><b id="salesHpp-${r.id}">${rp(qty*hpp)}</b></div>
-</div></div>`},'BELUM ADA MENU.<br>Buat dulu di Recipe &amp; HPP.');
+</div></div>`},'🧾<br>Belum ada menu.<br>Buat dulu di Recipe &amp; HPP.');
 renderSalesSummary();
 }
 function setSales(id,value){
@@ -787,19 +743,18 @@ $('salesSummary').innerHTML=`<div class="stats">
 <div class="box dark"><small>TOTAL CUP</small><b>${fmtID(cup)}</b></div>
 <div class="box"><small>OMZET</small><b>${rp(omzet)}</b></div>
 <div class="box"><small>TOTAL HPP</small><b>${rp(hppTotal)}</b></div>
-<div class="box"><small>MARGIN</small><b>${rp(margin)}</b>${omzet?' / '+pct(margin/omzet*100):''}</div>
+<div class="box"><small>MARGIN</small><b>${rp(margin)}</b>${omzet?' • '+pct(margin/omzet*100):''}</div>
 </div>`;
 const theo=theoretical();
 const theoItems=sortedByCategory(master.filter(m=>theo[m.id]>0));
 $('theoreticalUsage').innerHTML=theoItems.length?theoItems.map(m=>
-`<div>${esc(m.nama)} : <b>${fmtID(theo[m.id])} ${esc(m.unit)}</b></div>`
-).join(''):'<div style="color:var(--gray)">Belum ada penjualan yang diisi.</div>';
+`<div>• ${esc(m.nama)}: <b>${fmtID(theo[m.id])} ${esc(m.unit)}</b></div>`
+).join(''):'<div style="opacity:.7">Belum ada penjualan yang diisi.</div>';
 }
 function resetSales(){
 if(!confirm('Reset semua penjualan menu?'))return;
 sales={};$('salesSearch').value='';save();renderSales();renderHeroStats();
 }
-/* BACKUP */
 function exportBackup(){
 save();
 const data={master,recipes,so,sales,dates:{soTgl:val('soTgl'),salesTgl:val('salesTgl')},exportedAt:new Date().toISOString()};
@@ -832,7 +787,6 @@ save();renderAll();alert('Backup berhasil di-import.');
 reader.onerror=()=>alert('File backup gagal dibaca.');
 reader.readAsText(file);
 }
-/* COPY */
 function fmtDate(v){
 if(!validDate(v))return '-';
 const p=v.split('-').map(Number);
@@ -876,7 +830,7 @@ const bermasalah=filled.filter(m=>{
 const d=soData(m.id);
 return sisaBersih(m,d)<0||closingTotal(m,d)<0||usageSO(m,d)<0;
 });
-if(bermasalah.length&&!confirm('Ada angka minus (sisa bersih / closing / usage): '+bermasalah.map(m=>m.nama).join(', ')+'. Cek timbangan dan berat wadahnya. Tetap salin?'))return;
+if(bermasalah.length&&!confirm('⚠️ Ada angka minus (sisa bersih / closing / usage): '+bermasalah.map(m=>m.nama).join(', ')+'. Cek timbangan dan berat wadahnya. Tetap salin?'))return;
 const lines=['*SO DAILY*',`Tanggal : ${fmtDate(val('soTgl'))}`,'','Format: Opening + GR - Spoil - Closing Total = Usage','Closing Total = (Utuh x Isi Kemasan) + (Terpakai - Berat Wadah)',''];
 let last='';
 filled.forEach(m=>{
